@@ -87,6 +87,8 @@ jobs:
           fail=0
           export_parts () {   # $1 = scad file
             for p in $(grep -o 'part *== *"[a-z0-9_]*"' "$1" | sed 's/.*"\(.*\)"/\1/' | sort -u); do
+              case "$p" in vehicle_*)   # whole-vehicle display views: hours on apt OpenSCAD (CGAL); vclash already covers the assembly
+                echo "skip $p (assembly view)"; continue;; esac
               out="$RUNNER_TEMP/$p.stl"
               rc=0   # the step runs under bash -e; keep openscad's exit code instead of aborting
               log=$(openscad -o "$out" -D "part=\"$p\"" "$1" 2>&1) || rc=$?
