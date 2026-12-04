@@ -13,8 +13,8 @@ jobs:
     name: repository checks
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: structure, licence files, leak scan
         run: python tools/check_repo.py
@@ -26,8 +26,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: syntax errors and undefined names only (existing code is not reformatted)
         run: pipx run ruff check --select E9,F63,F7,F82 --output-format=github .
@@ -54,7 +54,7 @@ jobs:
             sketch: firmware/move/quad_n8r8
             fqbn: esp32:esp32:esp32s3:PSRAM=disabled,FlashSize=8M,PartitionScheme=default_8MB,CDCOnBoot=default
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: arduino/setup-arduino-cli@v2
       - name: core and libraries (versions used for the release build)
         run: |
@@ -68,7 +68,7 @@ jobs:
     name: vision firmware (ESP-IDF)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: espressif/esp-idf-ci-action@v1
         with:
           esp_idf_version: v5.3
@@ -79,7 +79,7 @@ jobs:
     name: CAD export (every part)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: install OpenSCAD
         run: sudo apt-get update && sudo apt-get install -y openscad
       - name: export every part; vclash (interference check) must be empty
@@ -88,11 +88,12 @@ jobs:
           export_parts () {   # $1 = scad file
             for p in $(grep -o 'part *== *"[a-z0-9_]*"' "$1" | sed 's/.*"\(.*\)"/\1/' | sort -u); do
               out="$RUNNER_TEMP/$p.stl"
-              log=$(openscad -o "$out" -D "part=\"$p\"" "$1" 2>&1)
-              if [ "$p" = vclash ]; then   # intersection of body and frames: empty = no clash
+              rc=0   # the step runs under bash -e; keep openscad's exit code instead of aborting
+              log=$(openscad -o "$out" -D "part=\"$p\"" "$1" 2>&1) || rc=$?
+              if [ "$p" = vclash ]; then   # intersection of body and frames: empty = no clash (openscad exits non-zero)
                 if echo "$log" | grep -q "top level object is empty"; then echo "ok   $p (no interference)"
                 else echo "FAIL $p (parts interfere)"; fail=1; fi
-              elif [ -s "$out" ]; then echo "ok   $p"
+              elif [ "$rc" -eq 0 ] && [ -s "$out" ]; then echo "ok   $p"
               else echo "FAIL $p"; echo "$log" | tail -3; fail=1; fi
             done
           }
