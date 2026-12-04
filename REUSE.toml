@@ -1,0 +1,46 @@
+version = 1
+SPDX-PackageName = "radbot"
+SPDX-PackageSupplier = "Charlie Huang (黄振豪)"
+
+# Later [[annotations]] override earlier ones for the same file.
+# Files that carry their own SPDX header (e.g. firmware/vision/main/main.c, Apache-2.0,
+# derived from an Espressif example) keep that header: precedence "closest".
+
+# Default for everything not matched below: documentation licence.
+[[annotations]]
+path = ["**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Charlie Huang (黄振豪)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Hardware design sources: CAD, wiring diagrams.
+[[annotations]]
+path = ["hardware/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Charlie Huang (黄振豪)"
+SPDX-License-Identifier = "CERN-OHL-P-2.0"
+
+# Software, firmware, tests, CI, and the render/export scripts that live next to the CAD.
+[[annotations]]
+path = [
+  "software/**", "firmware/**", "tools/**", ".github/**",
+  "hardware/**/*.py", "hardware/**/*.sh",
+  "requirements.txt", ".gitignore", "REUSE.toml",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Charlie Huang (黄振豪)"
+SPDX-License-Identifier = "MIT"
+
+# Documentation that sits inside code folders stays CC-BY-4.0.
+[[annotations]]
+path = ["software/**/*.md", "firmware/**/*.md", "hardware/**/*.md"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Charlie Huang (黄振豪)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Measured data, documentation, images.
+[[annotations]]
+path = ["data/**", "docs/**", "images/**", "README.md", "CITATION.cff", "PROVENANCE.md"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Charlie Huang (黄振豪)"
+SPDX-License-Identifier = "CC-BY-4.0"

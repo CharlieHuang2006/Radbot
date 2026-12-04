@@ -1,0 +1,5244 @@
+{
+ "rows": [
+  {
+   "cells": 284,
+   "coverage": 21.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 13.2,
+   "gmrf_vetoed": 1,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.04,
+   "inv_sigma_n": 30,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 103,
+   "retreats": 10,
+   "runtime_s": 21.74,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 0,
+   "stale": 237,
+   "t": 1996,
+   "unreachable": 0
+  },
+  {
+   "cells": 283,
+   "coverage": 20.9,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 12.17,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.0,
+   "inv_sigma_n": 30,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 102,
+   "retreats": 10,
+   "runtime_s": 19.727,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 1,
+   "stale": 235,
+   "t": 1995,
+   "unreachable": 0
+  },
+  {
+   "cells": 286,
+   "coverage": 21.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 12.52,
+   "gmrf_vetoed": 1,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.02,
+   "inv_sigma_n": 29,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 30,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 100,
+   "retreats": 10,
+   "runtime_s": 20.429,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 2,
+   "stale": 239,
+   "t": 1977,
+   "unreachable": 0
+  },
+  {
+   "cells": 285,
+   "coverage": 20.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 12.17,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.27,
+   "inv_sigma_n": 30,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 102,
+   "retreats": 10,
+   "runtime_s": 19.896,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 3,
+   "stale": 239,
+   "t": 1963,
+   "unreachable": 0
+  },
+  {
+   "cells": 283,
+   "coverage": 20.9,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 12.63,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.06,
+   "inv_sigma_n": 29,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 109,
+   "retreats": 10,
+   "runtime_s": 20.41,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 4,
+   "stale": 239,
+   "t": 1960,
+   "unreachable": 0
+  },
+  {
+   "cells": 288,
+   "coverage": 21.3,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 12.28,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.11,
+   "inv_sigma_n": 32,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 100,
+   "retreats": 10,
+   "runtime_s": 20.183,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 5,
+   "stale": 242,
+   "t": 1980,
+   "unreachable": 0
+  },
+  {
+   "cells": 282,
+   "coverage": 21.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 12.3,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.08,
+   "inv_sigma_n": 31,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 110,
+   "retreats": 10,
+   "runtime_s": 20.001,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 6,
+   "stale": 235,
+   "t": 1978,
+   "unreachable": 0
+  },
+  {
+   "cells": 284,
+   "coverage": 21.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 14.54,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.13,
+   "inv_sigma_n": 31,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 103,
+   "retreats": 10,
+   "runtime_s": 23.549,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 7,
+   "stale": 238,
+   "t": 1980,
+   "unreachable": 0
+  },
+  {
+   "cells": 282,
+   "coverage": 21.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 14.31,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.06,
+   "inv_sigma_n": 32,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 101,
+   "retreats": 10,
+   "runtime_s": 23.578,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 8,
+   "stale": 236,
+   "t": 1989,
+   "unreachable": 0
+  },
+  {
+   "cells": 275,
+   "coverage": 20.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 12.66,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.16,
+   "inv_sigma_n": 30,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 102,
+   "retreats": 10,
+   "runtime_s": 20.501,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 9,
+   "stale": 231,
+   "t": 1939,
+   "unreachable": 0
+  },
+  {
+   "cells": 282,
+   "coverage": 21.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 36,
+   "gmrf_s": 13.32,
+   "gmrf_vetoed": 0,
+   "inv_calls": 36,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 36,
+   "inv_sigma_med": 2.07,
+   "inv_sigma_n": 33,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 6,
+   "peak": 101,
+   "retreats": 12,
+   "runtime_s": 22.236,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 10,
+   "stale": 232,
+   "t": 2194,
+   "unreachable": 0
+  },
+  {
+   "cells": 282,
+   "coverage": 21.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 12.53,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.06,
+   "inv_sigma_n": 32,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 101,
+   "retreats": 10,
+   "runtime_s": 20.627,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 11,
+   "stale": 235,
+   "t": 1986,
+   "unreachable": 0
+  },
+  {
+   "cells": 283,
+   "coverage": 20.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 12.41,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.07,
+   "inv_sigma_n": 30,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 102,
+   "retreats": 10,
+   "runtime_s": 20.519,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 12,
+   "stale": 236,
+   "t": 1972,
+   "unreachable": 0
+  },
+  {
+   "cells": 283,
+   "coverage": 20.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 11.77,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.11,
+   "inv_sigma_n": 31,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 98,
+   "retreats": 10,
+   "runtime_s": 19.556,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 13,
+   "stale": 234,
+   "t": 1948,
+   "unreachable": 0
+  },
+  {
+   "cells": 283,
+   "coverage": 21.3,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 12.59,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.0,
+   "inv_sigma_n": 30,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 103,
+   "retreats": 10,
+   "runtime_s": 20.561,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 14,
+   "stale": 236,
+   "t": 1999,
+   "unreachable": 0
+  },
+  {
+   "cells": 286,
+   "coverage": 21.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 36,
+   "gmrf_s": 13.15,
+   "gmrf_vetoed": 0,
+   "inv_calls": 36,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 36,
+   "inv_sigma_med": 2.21,
+   "inv_sigma_n": 36,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 6,
+   "peak": 103,
+   "retreats": 12,
+   "runtime_s": 21.8,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 15,
+   "stale": 238,
+   "t": 2187,
+   "unreachable": 0
+  },
+  {
+   "cells": 279,
+   "coverage": 20.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 12.08,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.07,
+   "inv_sigma_n": 32,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 97,
+   "retreats": 10,
+   "runtime_s": 19.784,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 16,
+   "stale": 233,
+   "t": 1955,
+   "unreachable": 0
+  },
+  {
+   "cells": 285,
+   "coverage": 21.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 12.39,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.16,
+   "inv_sigma_n": 32,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 101,
+   "retreats": 10,
+   "runtime_s": 20.328,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 17,
+   "stale": 236,
+   "t": 1992,
+   "unreachable": 0
+  },
+  {
+   "cells": 283,
+   "coverage": 21.4,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 33,
+   "gmrf_s": 12.57,
+   "gmrf_vetoed": 0,
+   "inv_calls": 33,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 33,
+   "inv_sigma_med": 2.11,
+   "inv_sigma_n": 32,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 111,
+   "retreats": 10,
+   "runtime_s": 20.601,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 18,
+   "stale": 237,
+   "t": 1995,
+   "unreachable": 0
+  },
+  {
+   "cells": 278,
+   "coverage": 20.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 12.31,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.12,
+   "inv_sigma_n": 29,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 5,
+   "peak": 100,
+   "retreats": 10,
+   "runtime_s": 20.104,
+   "sat_s": 0.0,
+   "scenario": "S0",
+   "seed": 19,
+   "stale": 233,
+   "t": 1954,
+   "unreachable": 0
+  },
+  {
+   "cells": 120,
+   "coverage": 9.1,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 20,
+   "gmrf_s": 3.55,
+   "gmrf_vetoed": 1,
+   "inv_calls": 20,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 20,
+   "inv_sigma_med": 3.54,
+   "inv_sigma_n": 18,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 18,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 92,
+   "retreats": 16,
+   "runtime_s": 7.358,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 0,
+   "stale": 95,
+   "t": 1209,
+   "unreachable": 0
+  },
+  {
+   "cells": 116,
+   "coverage": 8.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 3.64,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 3.25,
+   "inv_sigma_n": 18,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 89,
+   "retreats": 16,
+   "runtime_s": 7.742,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 1,
+   "stale": 89,
+   "t": 1254,
+   "unreachable": 0
+  },
+  {
+   "cells": 113,
+   "coverage": 8.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 20,
+   "gmrf_s": 3.41,
+   "gmrf_vetoed": 1,
+   "inv_calls": 20,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 20,
+   "inv_sigma_med": 3.36,
+   "inv_sigma_n": 14,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 92,
+   "retreats": 16,
+   "runtime_s": 7.232,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 2,
+   "stale": 86,
+   "t": 1221,
+   "unreachable": 0
+  },
+  {
+   "cells": 116,
+   "coverage": 8.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 20,
+   "gmrf_s": 3.49,
+   "gmrf_vetoed": 0,
+   "inv_calls": 20,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 20,
+   "inv_sigma_med": 2.72,
+   "inv_sigma_n": 17,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 95,
+   "retreats": 16,
+   "runtime_s": 7.538,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 3,
+   "stale": 84,
+   "t": 1214,
+   "unreachable": 0
+  },
+  {
+   "cells": 122,
+   "coverage": 8.9,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 20,
+   "gmrf_s": 4.42,
+   "gmrf_vetoed": 0,
+   "inv_calls": 20,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 20,
+   "inv_sigma_med": 2.81,
+   "inv_sigma_n": 17,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 93,
+   "retreats": 16,
+   "runtime_s": 9.635,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 4,
+   "stale": 86,
+   "t": 1227,
+   "unreachable": 0
+  },
+  {
+   "cells": 116,
+   "coverage": 8.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 4.05,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 3.27,
+   "inv_sigma_n": 12,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 92,
+   "retreats": 16,
+   "runtime_s": 8.473,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 5,
+   "stale": 90,
+   "t": 1266,
+   "unreachable": 0
+  },
+  {
+   "cells": 122,
+   "coverage": 9.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 3.79,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 3.13,
+   "inv_sigma_n": 16,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 95,
+   "retreats": 16,
+   "runtime_s": 8.035,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 6,
+   "stale": 97,
+   "t": 1239,
+   "unreachable": 0
+  },
+  {
+   "cells": 112,
+   "coverage": 8.3,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 20,
+   "gmrf_s": 3.78,
+   "gmrf_vetoed": 0,
+   "inv_calls": 20,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 20,
+   "inv_sigma_med": 3.19,
+   "inv_sigma_n": 17,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 94,
+   "retreats": 16,
+   "runtime_s": 8.348,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 7,
+   "stale": 86,
+   "t": 1223,
+   "unreachable": 0
+  },
+  {
+   "cells": 113,
+   "coverage": 8.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 3.9,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 2.82,
+   "inv_sigma_n": 19,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 94,
+   "retreats": 16,
+   "runtime_s": 8.287,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 8,
+   "stale": 86,
+   "t": 1247,
+   "unreachable": 0
+  },
+  {
+   "cells": 117,
+   "coverage": 8.4,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 20,
+   "gmrf_s": 3.98,
+   "gmrf_vetoed": 1,
+   "inv_calls": 20,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 20,
+   "inv_sigma_med": 3.46,
+   "inv_sigma_n": 18,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 91,
+   "retreats": 16,
+   "runtime_s": 8.443,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 9,
+   "stale": 88,
+   "t": 1208,
+   "unreachable": 0
+  },
+  {
+   "cells": 116,
+   "coverage": 8.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 20,
+   "gmrf_s": 3.82,
+   "gmrf_vetoed": 0,
+   "inv_calls": 20,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 20,
+   "inv_sigma_med": 3.23,
+   "inv_sigma_n": 16,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 96,
+   "retreats": 16,
+   "runtime_s": 8.373,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 10,
+   "stale": 94,
+   "t": 1230,
+   "unreachable": 0
+  },
+  {
+   "cells": 116,
+   "coverage": 8.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 4.88,
+   "gmrf_vetoed": 1,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 3.44,
+   "inv_sigma_n": 16,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 91,
+   "retreats": 16,
+   "runtime_s": 11.694,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 11,
+   "stale": 89,
+   "t": 1255,
+   "unreachable": 0
+  },
+  {
+   "cells": 115,
+   "coverage": 8.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 7.89,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 2.71,
+   "inv_sigma_n": 15,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 94,
+   "retreats": 16,
+   "runtime_s": 15.862,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 12,
+   "stale": 89,
+   "t": 1249,
+   "unreachable": 0
+  },
+  {
+   "cells": 116,
+   "coverage": 8.6,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 20,
+   "gmrf_s": 5.0,
+   "gmrf_vetoed": 0,
+   "inv_calls": 20,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 20,
+   "inv_sigma_med": 3.22,
+   "inv_sigma_n": 18,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 95,
+   "retreats": 16,
+   "runtime_s": 10.814,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 13,
+   "stale": 88,
+   "t": 1234,
+   "unreachable": 0
+  },
+  {
+   "cells": 117,
+   "coverage": 8.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 5.45,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 3.17,
+   "inv_sigma_n": 18,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 94,
+   "retreats": 16,
+   "runtime_s": 11.723,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 14,
+   "stale": 92,
+   "t": 1251,
+   "unreachable": 0
+  },
+  {
+   "cells": 117,
+   "coverage": 8.9,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 4.92,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 3.24,
+   "inv_sigma_n": 16,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 96,
+   "retreats": 16,
+   "runtime_s": 10.171,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 15,
+   "stale": 90,
+   "t": 1251,
+   "unreachable": 0
+  },
+  {
+   "cells": 115,
+   "coverage": 8.4,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 4.47,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 2.79,
+   "inv_sigma_n": 19,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 89,
+   "retreats": 16,
+   "runtime_s": 9.546,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 16,
+   "stale": 90,
+   "t": 1236,
+   "unreachable": 0
+  },
+  {
+   "cells": 116,
+   "coverage": 8.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 4.73,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 3.19,
+   "inv_sigma_n": 19,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 96,
+   "retreats": 16,
+   "runtime_s": 10.306,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 17,
+   "stale": 92,
+   "t": 1248,
+   "unreachable": 0
+  },
+  {
+   "cells": 112,
+   "coverage": 8.4,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 20,
+   "gmrf_s": 4.38,
+   "gmrf_vetoed": 0,
+   "inv_calls": 20,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 20,
+   "inv_sigma_med": 3.18,
+   "inv_sigma_n": 15,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 96,
+   "retreats": 16,
+   "runtime_s": 9.811,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 18,
+   "stale": 86,
+   "t": 1207,
+   "unreachable": 0
+  },
+  {
+   "cells": 117,
+   "coverage": 8.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 21,
+   "gmrf_s": 4.81,
+   "gmrf_vetoed": 0,
+   "inv_calls": 21,
+   "inv_detect": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "inv_merged": 21,
+   "inv_sigma_med": 3.11,
+   "inv_sigma_n": 15,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     5000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 8,
+   "peak": 93,
+   "retreats": 16,
+   "runtime_s": 9.902,
+   "sat_s": 0.0,
+   "scenario": "S1",
+   "seed": 19,
+   "stale": 89,
+   "t": 1245,
+   "unreachable": 0
+  },
+  {
+   "cells": 352,
+   "coverage": 26.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 19.65,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 28.685,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 0,
+   "stale": 258,
+   "t": 1562,
+   "unreachable": 0
+  },
+  {
+   "cells": 347,
+   "coverage": 25.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 19.86,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 29.524,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 1,
+   "stale": 255,
+   "t": 1561,
+   "unreachable": 0
+  },
+  {
+   "cells": 348,
+   "coverage": 25.3,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 18.81,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     1
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 27.434,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 2,
+   "stale": 257,
+   "t": 1561,
+   "unreachable": 0
+  },
+  {
+   "cells": 353,
+   "coverage": 25.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 16.17,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 23.488,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 3,
+   "stale": 260,
+   "t": 1560,
+   "unreachable": 0
+  },
+  {
+   "cells": 348,
+   "coverage": 25.3,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.39,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     1
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.424,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 4,
+   "stale": 255,
+   "t": 1561,
+   "unreachable": 0
+  },
+  {
+   "cells": 350,
+   "coverage": 25.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.14,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.29,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 5,
+   "stale": 258,
+   "t": 1560,
+   "unreachable": 0
+  },
+  {
+   "cells": 347,
+   "coverage": 25.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.07,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.228,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 6,
+   "stale": 257,
+   "t": 1559,
+   "unreachable": 0
+  },
+  {
+   "cells": 347,
+   "coverage": 25.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.2,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.17,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 7,
+   "stale": 253,
+   "t": 1560,
+   "unreachable": 0
+  },
+  {
+   "cells": 349,
+   "coverage": 25.9,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 10.93,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 15.888,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 8,
+   "stale": 260,
+   "t": 1562,
+   "unreachable": 0
+  },
+  {
+   "cells": 345,
+   "coverage": 26.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.29,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.288,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 9,
+   "stale": 252,
+   "t": 1560,
+   "unreachable": 0
+  },
+  {
+   "cells": 344,
+   "coverage": 25.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.08,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 15.864,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 10,
+   "stale": 255,
+   "t": 1560,
+   "unreachable": 0
+  },
+  {
+   "cells": 349,
+   "coverage": 25.9,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.04,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.045,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 11,
+   "stale": 258,
+   "t": 1562,
+   "unreachable": 0
+  },
+  {
+   "cells": 347,
+   "coverage": 25.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 10.96,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 15.89,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 12,
+   "stale": 256,
+   "t": 1560,
+   "unreachable": 0
+  },
+  {
+   "cells": 351,
+   "coverage": 25.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.04,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.079,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 13,
+   "stale": 260,
+   "t": 1561,
+   "unreachable": 0
+  },
+  {
+   "cells": 350,
+   "coverage": 25.6,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 10.97,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.022,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 14,
+   "stale": 257,
+   "t": 1561,
+   "unreachable": 0
+  },
+  {
+   "cells": 352,
+   "coverage": 25.9,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.17,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.001,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 15,
+   "stale": 257,
+   "t": 1561,
+   "unreachable": 0
+  },
+  {
+   "cells": 350,
+   "coverage": 25.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.06,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     1
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 15.858,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 16,
+   "stale": 257,
+   "t": 1561,
+   "unreachable": 0
+  },
+  {
+   "cells": 348,
+   "coverage": 25.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 10.95,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     1
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 15.964,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 17,
+   "stale": 257,
+   "t": 1561,
+   "unreachable": 0
+  },
+  {
+   "cells": 349,
+   "coverage": 26.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.16,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.441,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 18,
+   "stale": 258,
+   "t": 1560,
+   "unreachable": 0
+  },
+  {
+   "cells": 346,
+   "coverage": 25.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 26,
+   "gmrf_s": 11.5,
+   "gmrf_vetoed": 0,
+   "inv_calls": 26,
+   "inv_detect": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "inv_merged": 26,
+   "inv_sigma_med": 0.75,
+   "inv_sigma_n": 4,
+   "inv_trusted_calls": 4,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     0.4,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 0,
+   "peak": 1,
+   "retreats": 0,
+   "runtime_s": 16.78,
+   "sat_s": 0.0,
+   "scenario": "S2",
+   "seed": 19,
+   "stale": 252,
+   "t": 1560,
+   "unreachable": 0
+  },
+  {
+   "cells": 503,
+   "coverage": 37.1,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 40,
+   "gmrf_s": 16.49,
+   "gmrf_vetoed": 0,
+   "inv_calls": 40,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 40,
+   "inv_sigma_med": 1.95,
+   "inv_sigma_n": 35,
+   "inv_trusted_calls": 9,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 9,
+   "nsrc": 2,
+   "partial": 1,
+   "peak": 213,
+   "retreats": 6,
+   "runtime_s": 25.402,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 0,
+   "stale": 389,
+   "t": 2407,
+   "unreachable": 0
+  },
+  {
+   "cells": 499,
+   "coverage": 36.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 40,
+   "gmrf_s": 16.3,
+   "gmrf_vetoed": 0,
+   "inv_calls": 40,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 40,
+   "inv_sigma_med": 3.57,
+   "inv_sigma_n": 37,
+   "inv_trusted_calls": 9,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 8,
+   "nsrc": 2,
+   "partial": 1,
+   "peak": 193,
+   "retreats": 6,
+   "runtime_s": 25.216,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 1,
+   "stale": 388,
+   "t": 2403,
+   "unreachable": 0
+  },
+  {
+   "cells": 594,
+   "coverage": 44.2,
+   "false_hot": 11,
+   "false_safe": 0,
+   "gmrf_calls": 50,
+   "gmrf_s": 22.0,
+   "gmrf_vetoed": 0,
+   "inv_calls": 50,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 50,
+   "inv_sigma_med": 2.28,
+   "inv_sigma_n": 44,
+   "inv_trusted_calls": 12,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 21,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 499,
+   "retreats": 10,
+   "runtime_s": 33.779,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 2,
+   "stale": 501,
+   "t": 3026,
+   "unreachable": 0
+  },
+  {
+   "cells": 591,
+   "coverage": 42.9,
+   "false_hot": 3,
+   "false_safe": 0,
+   "gmrf_calls": 50,
+   "gmrf_s": 21.28,
+   "gmrf_vetoed": 0,
+   "inv_calls": 50,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 50,
+   "inv_sigma_med": 2.79,
+   "inv_sigma_n": 45,
+   "inv_trusted_calls": 13,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 12,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 496,
+   "retreats": 10,
+   "runtime_s": 32.884,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 3,
+   "stale": 498,
+   "t": 3041,
+   "unreachable": 0
+  },
+  {
+   "cells": 485,
+   "coverage": 35.3,
+   "false_hot": 1,
+   "false_safe": 0,
+   "gmrf_calls": 42,
+   "gmrf_s": 17.28,
+   "gmrf_vetoed": 0,
+   "inv_calls": 42,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 42,
+   "inv_sigma_med": 2.01,
+   "inv_sigma_n": 39,
+   "inv_trusted_calls": 11,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 8,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 431,
+   "retreats": 7,
+   "runtime_s": 26.816,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 4,
+   "stale": 378,
+   "t": 2537,
+   "unreachable": 0
+  },
+  {
+   "cells": 498,
+   "coverage": 36.6,
+   "false_hot": 9,
+   "false_safe": 0,
+   "gmrf_calls": 42,
+   "gmrf_s": 17.68,
+   "gmrf_vetoed": 0,
+   "inv_calls": 42,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 42,
+   "inv_sigma_med": 2.28,
+   "inv_sigma_n": 39,
+   "inv_trusted_calls": 10,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 18,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 471,
+   "retreats": 7,
+   "runtime_s": 27.133,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 5,
+   "stale": 390,
+   "t": 2545,
+   "unreachable": 0
+  },
+  {
+   "cells": 500,
+   "coverage": 36.3,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 40,
+   "gmrf_s": 16.49,
+   "gmrf_vetoed": 0,
+   "inv_calls": 40,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 40,
+   "inv_sigma_med": 2.1,
+   "inv_sigma_n": 36,
+   "inv_trusted_calls": 9,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 9,
+   "nsrc": 2,
+   "partial": 1,
+   "peak": 208,
+   "retreats": 6,
+   "runtime_s": 25.298,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 6,
+   "stale": 387,
+   "t": 2401,
+   "unreachable": 0
+  },
+  {
+   "cells": 508,
+   "coverage": 36.6,
+   "false_hot": 1,
+   "false_safe": 0,
+   "gmrf_calls": 42,
+   "gmrf_s": 18.23,
+   "gmrf_vetoed": 0,
+   "inv_calls": 42,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 42,
+   "inv_sigma_med": 2.9,
+   "inv_sigma_n": 40,
+   "inv_trusted_calls": 10,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 7,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 464,
+   "retreats": 7,
+   "runtime_s": 27.926,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 7,
+   "stale": 398,
+   "t": 2563,
+   "unreachable": 0
+  },
+  {
+   "cells": 484,
+   "coverage": 35.5,
+   "false_hot": 2,
+   "false_safe": 0,
+   "gmrf_calls": 42,
+   "gmrf_s": 17.51,
+   "gmrf_vetoed": 0,
+   "inv_calls": 42,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 42,
+   "inv_sigma_med": 3.08,
+   "inv_sigma_n": 39,
+   "inv_trusted_calls": 10,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 465,
+   "retreats": 7,
+   "runtime_s": 27.174,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 8,
+   "stale": 374,
+   "t": 2532,
+   "unreachable": 0
+  },
+  {
+   "cells": 593,
+   "coverage": 43.8,
+   "false_hot": 1,
+   "false_safe": 0,
+   "gmrf_calls": 48,
+   "gmrf_s": 20.28,
+   "gmrf_vetoed": 0,
+   "inv_calls": 48,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 48,
+   "inv_sigma_med": 2.1,
+   "inv_sigma_n": 44,
+   "inv_trusted_calls": 13,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 14,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 467,
+   "retreats": 9,
+   "runtime_s": 30.995,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 9,
+   "stale": 494,
+   "t": 2942,
+   "unreachable": 0
+  },
+  {
+   "cells": 501,
+   "coverage": 36.6,
+   "false_hot": 7,
+   "false_safe": 0,
+   "gmrf_calls": 42,
+   "gmrf_s": 17.71,
+   "gmrf_vetoed": 0,
+   "inv_calls": 42,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 42,
+   "inv_sigma_med": 2.62,
+   "inv_sigma_n": 41,
+   "inv_trusted_calls": 10,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 18,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 435,
+   "retreats": 7,
+   "runtime_s": 27.307,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 10,
+   "stale": 390,
+   "t": 2557,
+   "unreachable": 0
+  },
+  {
+   "cells": 482,
+   "coverage": 35.5,
+   "false_hot": 8,
+   "false_safe": 0,
+   "gmrf_calls": 42,
+   "gmrf_s": 16.44,
+   "gmrf_vetoed": 0,
+   "inv_calls": 42,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 42,
+   "inv_sigma_med": 2.56,
+   "inv_sigma_n": 38,
+   "inv_trusted_calls": 10,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 16,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 466,
+   "retreats": 7,
+   "runtime_s": 25.523,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 11,
+   "stale": 375,
+   "t": 2543,
+   "unreachable": 0
+  },
+  {
+   "cells": 505,
+   "coverage": 36.6,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 40,
+   "gmrf_s": 15.85,
+   "gmrf_vetoed": 0,
+   "inv_calls": 40,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 40,
+   "inv_sigma_med": 2.48,
+   "inv_sigma_n": 37,
+   "inv_trusted_calls": 10,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 1,
+   "peak": 196,
+   "retreats": 6,
+   "runtime_s": 24.401,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 12,
+   "stale": 392,
+   "t": 2401,
+   "unreachable": 0
+  },
+  {
+   "cells": 483,
+   "coverage": 35.4,
+   "false_hot": 2,
+   "false_safe": 0,
+   "gmrf_calls": 42,
+   "gmrf_s": 16.33,
+   "gmrf_vetoed": 0,
+   "inv_calls": 42,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 42,
+   "inv_sigma_med": 2.07,
+   "inv_sigma_n": 39,
+   "inv_trusted_calls": 11,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 10,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 451,
+   "retreats": 7,
+   "runtime_s": 25.197,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 13,
+   "stale": 372,
+   "t": 2528,
+   "unreachable": 0
+  },
+  {
+   "cells": 503,
+   "coverage": 37.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 40,
+   "gmrf_s": 16.15,
+   "gmrf_vetoed": 0,
+   "inv_calls": 40,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 40,
+   "inv_sigma_med": 1.84,
+   "inv_sigma_n": 37,
+   "inv_trusted_calls": 10,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 10,
+   "nsrc": 2,
+   "partial": 1,
+   "peak": 181,
+   "retreats": 6,
+   "runtime_s": 24.673,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 14,
+   "stale": 390,
+   "t": 2397,
+   "unreachable": 0
+  },
+  {
+   "cells": 498,
+   "coverage": 37.0,
+   "false_hot": 2,
+   "false_safe": 0,
+   "gmrf_calls": 42,
+   "gmrf_s": 16.91,
+   "gmrf_vetoed": 0,
+   "inv_calls": 42,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 42,
+   "inv_sigma_med": 2.2,
+   "inv_sigma_n": 42,
+   "inv_trusted_calls": 10,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 9,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 474,
+   "retreats": 7,
+   "runtime_s": 25.906,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 15,
+   "stale": 388,
+   "t": 2544,
+   "unreachable": 0
+  },
+  {
+   "cells": 598,
+   "coverage": 43.2,
+   "false_hot": 1,
+   "false_safe": 0,
+   "gmrf_calls": 49,
+   "gmrf_s": 19.16,
+   "gmrf_vetoed": 0,
+   "inv_calls": 49,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 49,
+   "inv_sigma_med": 2.29,
+   "inv_sigma_n": 45,
+   "inv_trusted_calls": 13,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 10,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 467,
+   "retreats": 9,
+   "runtime_s": 29.577,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 16,
+   "stale": 499,
+   "t": 2948,
+   "unreachable": 0
+  },
+  {
+   "cells": 495,
+   "coverage": 36.9,
+   "false_hot": 5,
+   "false_safe": 0,
+   "gmrf_calls": 40,
+   "gmrf_s": 16.06,
+   "gmrf_vetoed": 0,
+   "inv_calls": 40,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 40,
+   "inv_sigma_med": 3.88,
+   "inv_sigma_n": 37,
+   "inv_trusted_calls": 8,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 18,
+   "nsrc": 2,
+   "partial": 1,
+   "peak": 205,
+   "retreats": 6,
+   "runtime_s": 24.51,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 17,
+   "stale": 382,
+   "t": 2401,
+   "unreachable": 0
+  },
+  {
+   "cells": 496,
+   "coverage": 36.4,
+   "false_hot": 8,
+   "false_safe": 0,
+   "gmrf_calls": 42,
+   "gmrf_s": 16.55,
+   "gmrf_vetoed": 0,
+   "inv_calls": 42,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 42,
+   "inv_sigma_med": 2.38,
+   "inv_sigma_n": 37,
+   "inv_trusted_calls": 9,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 18,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 470,
+   "retreats": 7,
+   "runtime_s": 25.551,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 18,
+   "stale": 389,
+   "t": 2552,
+   "unreachable": 0
+  },
+  {
+   "cells": 592,
+   "coverage": 43.6,
+   "false_hot": 10,
+   "false_safe": 0,
+   "gmrf_calls": 50,
+   "gmrf_s": 19.95,
+   "gmrf_vetoed": 0,
+   "inv_calls": 50,
+   "inv_detect": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 50,
+   "inv_sigma_med": 2.86,
+   "inv_sigma_n": 44,
+   "inv_trusted_calls": 12,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     100.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 22,
+   "nsrc": 2,
+   "partial": 2,
+   "peak": 485,
+   "retreats": 10,
+   "runtime_s": 30.762,
+   "sat_s": 0.0,
+   "scenario": "S3",
+   "seed": 19,
+   "stale": 496,
+   "t": 3034,
+   "unreachable": 0
+  },
+  {
+   "cells": 226,
+   "coverage": 16.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 31,
+   "gmrf_s": 7.97,
+   "gmrf_vetoed": 1,
+   "inv_calls": 31,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 31,
+   "inv_sigma_med": 2.06,
+   "inv_sigma_n": 28,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 156,
+   "retreats": 14,
+   "runtime_s": 13.454,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 0,
+   "stale": 184,
+   "t": 1895,
+   "unreachable": 0
+  },
+  {
+   "cells": 224,
+   "coverage": 16.6,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.41,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.28,
+   "inv_sigma_n": 32,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 188,
+   "retreats": 14,
+   "runtime_s": 14.539,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 1,
+   "stale": 184,
+   "t": 1914,
+   "unreachable": 0
+  },
+  {
+   "cells": 227,
+   "coverage": 17.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.51,
+   "gmrf_vetoed": 1,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.09,
+   "inv_sigma_n": 26,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 284,
+   "retreats": 14,
+   "runtime_s": 14.25,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 2,
+   "stale": 188,
+   "t": 1923,
+   "unreachable": 0
+  },
+  {
+   "cells": 230,
+   "coverage": 16.3,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 31,
+   "gmrf_s": 7.63,
+   "gmrf_vetoed": 0,
+   "inv_calls": 31,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 31,
+   "inv_sigma_med": 2.28,
+   "inv_sigma_n": 29,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 169,
+   "retreats": 14,
+   "runtime_s": 13.156,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 3,
+   "stale": 193,
+   "t": 1891,
+   "unreachable": 0
+  },
+  {
+   "cells": 229,
+   "coverage": 16.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 31,
+   "gmrf_s": 8.06,
+   "gmrf_vetoed": 0,
+   "inv_calls": 31,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 31,
+   "inv_sigma_med": 2.47,
+   "inv_sigma_n": 29,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 204,
+   "retreats": 14,
+   "runtime_s": 13.629,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 4,
+   "stale": 190,
+   "t": 1899,
+   "unreachable": 0
+  },
+  {
+   "cells": 226,
+   "coverage": 16.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.62,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.08,
+   "inv_sigma_n": 29,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 236,
+   "retreats": 14,
+   "runtime_s": 14.15,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 5,
+   "stale": 184,
+   "t": 1925,
+   "unreachable": 0
+  },
+  {
+   "cells": 224,
+   "coverage": 16.4,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.3,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.29,
+   "inv_sigma_n": 32,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 227,
+   "retreats": 14,
+   "runtime_s": 14.003,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 6,
+   "stale": 185,
+   "t": 1922,
+   "unreachable": 0
+  },
+  {
+   "cells": 228,
+   "coverage": 16.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.57,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.26,
+   "inv_sigma_n": 29,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 246,
+   "retreats": 14,
+   "runtime_s": 14.311,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 7,
+   "stale": 187,
+   "t": 1930,
+   "unreachable": 0
+  },
+  {
+   "cells": 223,
+   "coverage": 16.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.26,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.31,
+   "inv_sigma_n": 29,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 262,
+   "retreats": 14,
+   "runtime_s": 13.973,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 8,
+   "stale": 182,
+   "t": 1914,
+   "unreachable": 0
+  },
+  {
+   "cells": 256,
+   "coverage": 16.9,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.53,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.14,
+   "inv_sigma_n": 31,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 26,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 233,
+   "retreats": 14,
+   "runtime_s": 14.472,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 9,
+   "stale": 189,
+   "t": 1924,
+   "unreachable": 0
+  },
+  {
+   "cells": 223,
+   "coverage": 16.6,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.2,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.16,
+   "inv_sigma_n": 27,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 213,
+   "retreats": 14,
+   "runtime_s": 13.716,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 10,
+   "stale": 185,
+   "t": 1945,
+   "unreachable": 0
+  },
+  {
+   "cells": 228,
+   "coverage": 16.6,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.52,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.3,
+   "inv_sigma_n": 28,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 173,
+   "retreats": 14,
+   "runtime_s": 14.335,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 11,
+   "stale": 190,
+   "t": 1923,
+   "unreachable": 0
+  },
+  {
+   "cells": 230,
+   "coverage": 17.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 31,
+   "gmrf_s": 7.68,
+   "gmrf_vetoed": 0,
+   "inv_calls": 31,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 31,
+   "inv_sigma_med": 2.14,
+   "inv_sigma_n": 27,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 176,
+   "retreats": 14,
+   "runtime_s": 13.068,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 12,
+   "stale": 184,
+   "t": 1886,
+   "unreachable": 0
+  },
+  {
+   "cells": 230,
+   "coverage": 16.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.32,
+   "gmrf_vetoed": 1,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.2,
+   "inv_sigma_n": 30,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 223,
+   "retreats": 14,
+   "runtime_s": 14.116,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 13,
+   "stale": 187,
+   "t": 1925,
+   "unreachable": 0
+  },
+  {
+   "cells": 230,
+   "coverage": 17.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.37,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.21,
+   "inv_sigma_n": 31,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 270,
+   "retreats": 14,
+   "runtime_s": 14.08,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 14,
+   "stale": 191,
+   "t": 1940,
+   "unreachable": 0
+  },
+  {
+   "cells": 230,
+   "coverage": 17.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.78,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.13,
+   "inv_sigma_n": 30,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 156,
+   "retreats": 14,
+   "runtime_s": 14.717,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 15,
+   "stale": 191,
+   "t": 1935,
+   "unreachable": 0
+  },
+  {
+   "cells": 230,
+   "coverage": 16.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.73,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     1
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.15,
+   "inv_sigma_n": 29,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 185,
+   "retreats": 14,
+   "runtime_s": 14.802,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 16,
+   "stale": 188,
+   "t": 1933,
+   "unreachable": 0
+  },
+  {
+   "cells": 258,
+   "coverage": 18.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 30,
+   "gmrf_s": 8.22,
+   "gmrf_vetoed": 0,
+   "inv_calls": 30,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 30,
+   "inv_sigma_med": 2.08,
+   "inv_sigma_n": 27,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 6,
+   "peak": 163,
+   "retreats": 12,
+   "runtime_s": 13.646,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 17,
+   "stale": 190,
+   "t": 1815,
+   "unreachable": 0
+  },
+  {
+   "cells": 227,
+   "coverage": 16.9,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.58,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.22,
+   "inv_sigma_n": 31,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 229,
+   "retreats": 14,
+   "runtime_s": 14.34,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 18,
+   "stale": 187,
+   "t": 1931,
+   "unreachable": 0
+  },
+  {
+   "cells": 230,
+   "coverage": 17.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 32,
+   "gmrf_s": 8.59,
+   "gmrf_vetoed": 0,
+   "inv_calls": 32,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "inv_merged": 32,
+   "inv_sigma_med": 2.08,
+   "inv_sigma_n": 27,
+   "inv_trusted_calls": 1,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 2,
+   "partial": 7,
+   "peak": 215,
+   "retreats": 14,
+   "runtime_s": 14.676,
+   "sat_s": 0.0,
+   "scenario": "S3b",
+   "seed": 19,
+   "stale": 188,
+   "t": 1929,
+   "unreachable": 0
+  },
+  {
+   "cells": 368,
+   "coverage": 27.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 38,
+   "gmrf_s": 12.83,
+   "gmrf_vetoed": 1,
+   "inv_calls": 38,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 38,
+   "inv_sigma_med": 2.52,
+   "inv_sigma_n": 36,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 101,
+   "retreats": 8,
+   "runtime_s": 20.374,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 0,
+   "stale": 310,
+   "t": 2278,
+   "unreachable": 0
+  },
+  {
+   "cells": 373,
+   "coverage": 27.5,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 37,
+   "gmrf_s": 12.33,
+   "gmrf_vetoed": 0,
+   "inv_calls": 37,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 37,
+   "inv_sigma_med": 2.46,
+   "inv_sigma_n": 34,
+   "inv_trusted_calls": 1,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 13,
+   "nsrc": 1,
+   "partial": 3,
+   "peak": 102,
+   "retreats": 7,
+   "runtime_s": 19.475,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 1,
+   "stale": 301,
+   "t": 2246,
+   "unreachable": 0
+  },
+  {
+   "cells": 366,
+   "coverage": 26.7,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 37,
+   "gmrf_s": 12.64,
+   "gmrf_vetoed": 1,
+   "inv_calls": 37,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 37,
+   "inv_sigma_med": 2.58,
+   "inv_sigma_n": 34,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 100,
+   "retreats": 8,
+   "runtime_s": 20.193,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 2,
+   "stale": 311,
+   "t": 2268,
+   "unreachable": 0
+  },
+  {
+   "cells": 369,
+   "coverage": 26.6,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 37,
+   "gmrf_s": 12.07,
+   "gmrf_vetoed": 0,
+   "inv_calls": 37,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 37,
+   "inv_sigma_med": 2.63,
+   "inv_sigma_n": 34,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 3,
+   "peak": 95,
+   "retreats": 7,
+   "runtime_s": 19.134,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 3,
+   "stale": 304,
+   "t": 2224,
+   "unreachable": 0
+  },
+  {
+   "cells": 371,
+   "coverage": 27.1,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 37,
+   "gmrf_s": 12.16,
+   "gmrf_vetoed": 0,
+   "inv_calls": 37,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 37,
+   "inv_sigma_med": 2.32,
+   "inv_sigma_n": 34,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 3,
+   "peak": 109,
+   "retreats": 7,
+   "runtime_s": 19.271,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 4,
+   "stale": 303,
+   "t": 2225,
+   "unreachable": 0
+  },
+  {
+   "cells": 371,
+   "coverage": 27.3,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 38,
+   "gmrf_s": 12.14,
+   "gmrf_vetoed": 0,
+   "inv_calls": 38,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 38,
+   "inv_sigma_med": 2.63,
+   "inv_sigma_n": 37,
+   "inv_trusted_calls": 1,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 14,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 100,
+   "retreats": 8,
+   "runtime_s": 19.157,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 5,
+   "stale": 316,
+   "t": 2276,
+   "unreachable": 0
+  },
+  {
+   "cells": 374,
+   "coverage": 28.1,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 38,
+   "gmrf_s": 12.3,
+   "gmrf_vetoed": 0,
+   "inv_calls": 38,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 38,
+   "inv_sigma_med": 2.26,
+   "inv_sigma_n": 37,
+   "inv_trusted_calls": 1,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 15,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 105,
+   "retreats": 8,
+   "runtime_s": 19.186,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 6,
+   "stale": 318,
+   "t": 2276,
+   "unreachable": 0
+  },
+  {
+   "cells": 372,
+   "coverage": 27.4,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 38,
+   "gmrf_s": 12.15,
+   "gmrf_vetoed": 0,
+   "inv_calls": 38,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 38,
+   "inv_sigma_med": 2.57,
+   "inv_sigma_n": 37,
+   "inv_trusted_calls": 1,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 9,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 103,
+   "retreats": 8,
+   "runtime_s": 19.154,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 7,
+   "stale": 315,
+   "t": 2276,
+   "unreachable": 0
+  },
+  {
+   "cells": 367,
+   "coverage": 26.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 38,
+   "gmrf_s": 11.7,
+   "gmrf_vetoed": 0,
+   "inv_calls": 38,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 38,
+   "inv_sigma_med": 2.3,
+   "inv_sigma_n": 36,
+   "inv_trusted_calls": 1,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 14,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 101,
+   "retreats": 8,
+   "runtime_s": 18.704,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 8,
+   "stale": 306,
+   "t": 2281,
+   "unreachable": 0
+  },
+  {
+   "cells": 364,
+   "coverage": 27.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 37,
+   "gmrf_s": 12.04,
+   "gmrf_vetoed": 0,
+   "inv_calls": 37,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 37,
+   "inv_sigma_med": 2.32,
+   "inv_sigma_n": 35,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 3,
+   "peak": 94,
+   "retreats": 7,
+   "runtime_s": 18.992,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 9,
+   "stale": 292,
+   "t": 2211,
+   "unreachable": 0
+  },
+  {
+   "cells": 254,
+   "coverage": 18.7,
+   "false_hot": 7,
+   "false_safe": 0,
+   "gmrf_calls": 31,
+   "gmrf_s": 8.06,
+   "gmrf_vetoed": 0,
+   "inv_calls": 31,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 31,
+   "inv_sigma_med": 2.1,
+   "inv_sigma_n": 28,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 6,
+   "peak": 101,
+   "retreats": 12,
+   "runtime_s": 13.501,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 10,
+   "stale": 189,
+   "t": 1905,
+   "unreachable": 0
+  },
+  {
+   "cells": 371,
+   "coverage": 27.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 38,
+   "gmrf_s": 13.34,
+   "gmrf_vetoed": 0,
+   "inv_calls": 38,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 38,
+   "inv_sigma_med": 2.69,
+   "inv_sigma_n": 35,
+   "inv_trusted_calls": 1,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 12,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 101,
+   "retreats": 8,
+   "runtime_s": 20.895,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 11,
+   "stale": 313,
+   "t": 2278,
+   "unreachable": 0
+  },
+  {
+   "cells": 370,
+   "coverage": 26.8,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 37,
+   "gmrf_s": 12.62,
+   "gmrf_vetoed": 0,
+   "inv_calls": 37,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 37,
+   "inv_sigma_med": 2.34,
+   "inv_sigma_n": 36,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 102,
+   "retreats": 8,
+   "runtime_s": 20.135,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 12,
+   "stale": 312,
+   "t": 2267,
+   "unreachable": 0
+  },
+  {
+   "cells": 364,
+   "coverage": 26.6,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 37,
+   "gmrf_s": 12.63,
+   "gmrf_vetoed": 0,
+   "inv_calls": 37,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 37,
+   "inv_sigma_med": 2.45,
+   "inv_sigma_n": 34,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 3,
+   "peak": 93,
+   "retreats": 7,
+   "runtime_s": 20.204,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 13,
+   "stale": 294,
+   "t": 2214,
+   "unreachable": 0
+  },
+  {
+   "cells": 369,
+   "coverage": 27.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 38,
+   "gmrf_s": 12.34,
+   "gmrf_vetoed": 0,
+   "inv_calls": 38,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 38,
+   "inv_sigma_med": 2.53,
+   "inv_sigma_n": 36,
+   "inv_trusted_calls": 1,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 11,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 99,
+   "retreats": 8,
+   "runtime_s": 19.735,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 14,
+   "stale": 311,
+   "t": 2280,
+   "unreachable": 0
+  },
+  {
+   "cells": 252,
+   "coverage": 18.8,
+   "false_hot": 8,
+   "false_safe": 0,
+   "gmrf_calls": 31,
+   "gmrf_s": 8.22,
+   "gmrf_vetoed": 0,
+   "inv_calls": 31,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 31,
+   "inv_sigma_med": 2.21,
+   "inv_sigma_n": 30,
+   "inv_trusted_calls": 0,
+   "miss": 1,
+   "miss_measured": 1,
+   "miss_src": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 6,
+   "peak": 96,
+   "retreats": 12,
+   "runtime_s": 13.793,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 15,
+   "stale": 193,
+   "t": 1901,
+   "unreachable": 0
+  },
+  {
+   "cells": 373,
+   "coverage": 27.0,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 37,
+   "gmrf_s": 12.51,
+   "gmrf_vetoed": 0,
+   "inv_calls": 37,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 37,
+   "inv_sigma_med": 2.38,
+   "inv_sigma_n": 32,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 3,
+   "peak": 93,
+   "retreats": 7,
+   "runtime_s": 19.618,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 16,
+   "stale": 304,
+   "t": 2221,
+   "unreachable": 0
+  },
+  {
+   "cells": 374,
+   "coverage": 27.2,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 38,
+   "gmrf_s": 12.37,
+   "gmrf_vetoed": 0,
+   "inv_calls": 38,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 38,
+   "inv_sigma_med": 2.69,
+   "inv_sigma_n": 34,
+   "inv_trusted_calls": 1,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 13,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 101,
+   "retreats": 8,
+   "runtime_s": 19.577,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 17,
+   "stale": 316,
+   "t": 2279,
+   "unreachable": 0
+  },
+  {
+   "cells": 364,
+   "coverage": 27.1,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 38,
+   "gmrf_s": 12.35,
+   "gmrf_vetoed": 0,
+   "inv_calls": 38,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 38,
+   "inv_sigma_med": 2.25,
+   "inv_sigma_n": 34,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 111,
+   "retreats": 8,
+   "runtime_s": 19.509,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 18,
+   "stale": 310,
+   "t": 2278,
+   "unreachable": 0
+  },
+  {
+   "cells": 361,
+   "coverage": 26.4,
+   "false_hot": 0,
+   "false_safe": 0,
+   "gmrf_calls": 37,
+   "gmrf_s": 12.06,
+   "gmrf_vetoed": 0,
+   "inv_calls": 37,
+   "inv_detect": [
+    [
+     2000.0,
+     1
+    ]
+   ],
+   "inv_merged": 37,
+   "inv_sigma_med": 2.56,
+   "inv_sigma_n": 36,
+   "inv_trusted_calls": 0,
+   "miss": 0,
+   "miss_measured": 0,
+   "miss_src": [
+    [
+     2000.0,
+     0
+    ]
+   ],
+   "mode": "guard_bayes",
+   "model_cells": 0,
+   "nsrc": 1,
+   "partial": 4,
+   "peak": 96,
+   "retreats": 8,
+   "runtime_s": 19.35,
+   "sat_s": 0.0,
+   "scenario": "S4",
+   "seed": 19,
+   "stale": 307,
+   "t": 2263,
+   "unreachable": 0
+  }
+ ]
+}

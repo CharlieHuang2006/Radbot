@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDS-GO Radiation Monitor</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f4f2;
+  --surface-1: #fcfcfb;
+  --border: #e4e3df;
+  --grid: #ecebe7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #7a7974;
+  --series-1: #2a78d6;
+  --series-1-soft: rgba(42, 120, 214, 0.10);
+  --reference: #8b8a85;
+  --good: #0ca30c;
+  --warning: #fab219;
+  --serious: #ec835a;
+  --critical: #d03b3b;
+  --status-ink: #0b0b0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #121211;
+    --surface-1: #1a1a19;
+    --border: #2c2c2a;
+    --grid: #262624;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8f8e86;
+    --series-1: #3987e5;
+    --series-1-soft: rgba(57, 135, 229, 0.14);
+    --reference: #8f8e86;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #121211;
+  --surface-1: #1a1a19;
+  --border: #2c2c2a;
+  --grid: #262624;
+  --text-primary: #f0efec;
+  --text-secondary: #c3c2b7;
+  --text-muted: #8f8e86;
+  --series-1: #3987e5;
+  --series-1-soft: rgba(57, 135, 229, 0.14);
+  --reference: #8f8e86;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0; letter-spacing: 0.01em; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.card h2 { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0 0 10px; }
+.grid { display: grid; gap: 12px; }
+.top { grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr); margin-bottom: 12px; }
+.main { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-bottom: 12px; }
+.bottom { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 820px) { .top, .main, .bottom { grid-template-columns: minmax(0, 1fr); } }
+
+/* main reading */
+.hero-label { color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.hero-value { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 10px; }
+.hero-num { font-size: 56px; font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.hero-unit { font-size: 18px; color: var(--text-secondary); }
+.hero-meta { color: var(--text-secondary); font-size: 13px; margin-top: 10px; }
+.status {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 6px; border-radius: 999px;
+  font-weight: 600; font-size: 13px;
+  background: color-mix(in srgb, var(--st) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--st) 45%, transparent);
+}
+.status .ico {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--st); color: #fff; font-size: 12px; font-weight: 700;
+}
+.status.warning .ico { color: #0b0b0b; }
+
+/* tiles */
+.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 520px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile .k { color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.tile .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.tile .u { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-left: 3px; }
+.tile .n { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* charts */
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 260px; overflow: visible; }
+.chart .axis text { fill: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .baseline { stroke: var(--border); stroke-width: 1; }
+.tip {
+  position: absolute; pointer-events: none; z-index: 2;
+  background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  padding: 7px 10px; font-size: 12px; line-height: 1.5; white-space: nowrap;
+  font-variant-numeric: tabular-nums; display: none;
+}
+.tip b { font-weight: 600; }
+.tip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.legend { display: flex; gap: 16px; color: var(--text-secondary); font-size: 12px; margin: -2px 0 8px; }
+.legend i { display: inline-block; width: 14px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 2px solid var(--series-1); }
+.legend i.ref { border-top: 2px dashed var(--reference); }
+
+/* lists and table */
+dl.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 13px; }
+dl.kv dt { color: var(--text-secondary); }
+dl.kv dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+  background: color-mix(in srgb, var(--warning) 22%, transparent); border: 1px solid color-mix(in srgb, var(--warning) 55%, transparent); }
+ul.events { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; font-size: 12.5px; }
+ul.events li { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--grid); }
+ul.events li:first-child { border-top: 0; }
+ul.events .t { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+ul.events .err { color: var(--text-primary); }
+ul.events .err::before { content: "!"; display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--serious); color: #fff; font-size: 10px; font-weight: 700; margin-right: 6px; }
+ul.events .log { color: var(--text-secondary); }
+.empty { color: var(--text-muted); font-size: 13px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.tablewrap { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-secondary); font-weight: 600; }
+.foot { color: var(--text-muted); font-size: 12px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>PDS-GO Radiation Monitor</h1>
+    <div class="sub" id="linkline">Connecting…</div>
+  </header>
+
+  <div class="grid top">
+    <section class="card" aria-live="polite">
+      <div class="hero-label">Dose rate</div>
+      <div class="hero-value"><span class="hero-num" id="dose">--</span><span class="hero-unit">μSv/h</span></div>
+      <span class="status" id="status" style="--st: var(--serious)"><span class="ico">!</span><span id="statustext">No data</span></span>
+      <div class="hero-meta" id="herometa">Waiting for readings from the ESP32</div>
+    </section>
+    <section class="grid tiles">
+      <div class="card tile"><div class="k">Background</div><div class="v"><span id="bkg">--</span><span class="u">μSv/h</span></div><div class="n">Background stored by the detector</div></div>
+      <div class="card tile"><div class="k">Count rate</div><div class="v"><span id="cps">--</span><span class="u">cps</span></div><div class="n">Sum of 5 energy windows</div></div>
+      <div class="card tile"><div class="k">10-min average</div><div class="v"><span id="avg">--</span><span class="u">μSv/h</span></div><div class="n" id="avgn">max --</div></div>
+      <div class="card tile"><div class="k">Battery</div><div class="v"><span id="bat">--</span><span class="u">mV</span></div><div class="n" id="batn">Read on connect</div></div>
+      <div class="card tile"><div class="k">Temperature</div><div class="v"><span id="temp">--</span><span class="u">°C</span></div><div class="n">Inside the detector</div></div>
+      <div class="card tile"><div class="k">Data age</div><div class="v"><span id="age">--</span><span class="u">s</span></div><div class="n" id="agen">Over 5 s = link lost</div></div>
+    </section>
+  </div>
+
+  <div class="grid main">
+    <section class="card">
+      <h2>Dose rate · last 10 minutes</h2>
+      <div class="legend"><span><i></i>Dose rate</span><span><i class="ref"></i>Background</span></div>
+      <div class="chart" id="linechart"><svg id="linesvg" role="img" aria-label="Dose rate over the last 10 minutes"></svg><div class="tip" id="linetip"></div></div>
+    </section>
+    <section class="card">
+      <h2>Energy-window count rates · latest</h2>
+      <div class="chart" id="barchart"><svg id="barsvg" role="img" aria-label="Count rate in each of the 5 energy windows"></svg><div class="tip" id="bartip"></div></div>
+    </section>
+  </div>
+
+  <div class="grid bottom">
+    <section class="card">
+      <h2>Detector info</h2>
+      <dl class="kv" id="info"><dt>Status</dt><dd class="empty">Shown once the detector connects</dd></dl>
+    </section>
+    <section class="card">
+      <h2>Events</h2>
+      <ul class="events" id="events"><li class="empty">None</li></ul>
+    </section>
+  </div>
+
+  <details class="card">
+    <summary>Table: last 20 readings</summary>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Time</th><th>Dose rate μSv/h</th><th>Background μSv/h</th><th>cps</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>Alarms / faults</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </details>
+
+  <div class="foot">Data from the ESP32 (shown only if the signature verifies). No data ≠ no radiation. If the detector calibration has expired, treat readings as relative only.</div>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const ALARM_ZH = { RateAlarm: "Dose-rate alarm", HighBKG: "High background", OverLoad: "Overload (over range)", DoseAlarm: "Accumulated-dose alarm", DangerRateAlarm: "Danger dose rate" };
+const FAULT_ZH = { LowBattery: "Low battery", LowCounts: "Counts too low", BiasFail: "Bias voltage fault" };
+let state = null;
+let hoverLine = null;   // mouse position on the line chart (SVG coords); restores the tooltip after each redraw
+let hoverBar = null;    // index of the hovered bar
+
+function fmt(v, d) { return (v === null || v === undefined || Number.isNaN(v)) ? "--" : Number(v).toFixed(d); }
+function hhmmss(t) { const d = typeof t === "number" ? new Date(t * 1000) : new Date(t); return d.toLocaleTimeString("en-GB", { hour12: false }); }
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function niceMax(v) { if (v <= 0) return 0.1; const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p; return 10 * p; }
+
+function setStatus(kind, icon, text) {
+  const s = $("status");
+  s.className = "status " + kind;
+  s.style.setProperty("--st", `var(--${kind})`);
+  s.querySelector(".ico").textContent = icon;
+  $("statustext").textContent = text;
+}
+
+function renderHero(st) {
+  const L = st.latest, stale = st.age === null || st.age > st.stale_after;
+  $("dose").textContent = L ? fmt(L.dose_rate_uSv_h, L.dose_rate_uSv_h < 10 ? 4 : 2) : "--";
+  $("bkg").textContent = L ? fmt(L.background_uSv_h, 4) : "--";
+  $("cps").textContent = L ? fmt(L.cps, 0) : "--";
+  $("age").textContent = st.age === null ? "--" : fmt(st.age, st.age < 10 ? 1 : 0);
+  $("agen").textContent = stale ? "Link lost: readings not trustworthy" : "Over 5 s = link lost";
+  if (stale) {
+    const why = st.latest_any && !st.latest_any.ok ? en(st.latest_any.error) : "No readings received yet";
+    setStatus("serious", "!", "No data (does not mean no radiation)");
+    $("herometa").textContent = (L ? "Last valid reading " + hhmmss(L.time) + " · " : "") + (why || "");
+    $("dose").style.color = "var(--text-muted)";
+  } else if (L.alarm) {
+    const names = (L.alarms || []).map((a) => ALARM_ZH[a] || a);
+    if (L.over_threshold) names.push("Above custom threshold");
+    setStatus("critical", "!", "ALARM: " + names.join(", "));
+    $("herometa").textContent = "Updated " + hhmmss(L.time);
+    $("dose").style.color = "";
+  } else if ((L.faults || []).length) {
+    setStatus("warning", "!", "Detector fault: " + L.faults.map((f) => FAULT_ZH[f] || f).join(", "));
+    $("herometa").textContent = "Updated " + hhmmss(L.time) + " · readings may not be trustworthy";
+    $("dose").style.color = "";
+  } else {
+    setStatus("good", "✓", "Normal");
+    $("herometa").textContent = "Updated " + hhmmss(L.time) + " · one per second";
+    $("dose").style.color = "";
+  }
+  const h = st.history;
+  if (h.length) {
+    const vals = h.map((p) => p[1]).filter((v) => v !== null);
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    $("avg").textContent = fmt(avg, 4);
+    $("avgn").textContent = "max " + fmt(Math.max(...vals), 4) + " · " + vals.length + " readings";
+  }
+  const dev = st.latest_any && st.latest_any.src;
+  $("linkline").textContent = (dev ? "ESP32 " + dev : "ESP32") + (stale ? " · offline" : " · online") + (st.info && st.info.serial_number ? " · detector " + st.info.serial_number : "");
+}
+
+function renderLine(st) {
+  const svg = $("linesvg"), box = $("linechart");
+  const W = Math.max(280, box.clientWidth), H = 260, m = { l: 52, r: 12, t: 10, b: 26 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.replaceChildren();
+  const now = st.now, span = 600, h = st.history;
+  const x = (t) => m.l + (W - m.l - m.r) * (1 - (now - t) / span);
+  const vals = h.flatMap((p) => [p[1], p[2]]).filter((v) => v !== null && v !== undefined);
+  const yMax = niceMax(Math.max(0.05, ...vals) * 1.15);
+  const y = (v) => H - m.b - (H - m.t - m.b) * (v / yMax);
+  const g = el("g", { class: "axis" }, svg);
+  for (let i = 0; i <= 4; i++) {
+    const v = (yMax * i) / 4, yy = y(v);
+    el("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy, class: i === 0 ? "baseline" : "gridline" }, g);
+    const t = el("text", { x: m.l - 8, y: yy + 4, "text-anchor": "end" }, g); t.textContent = v.toFixed(yMax < 0.2 ? 3 : 2);
+  }
+  for (let mnt = 10; mnt >= 0; mnt -= 2) {
+    const t = el("text", { x: x(now - mnt * 60), y: H - 6, "text-anchor": mnt === 10 ? "start" : mnt === 0 ? "end" : "middle" }, g);
+    t.textContent = mnt === 0 ? "now" : mnt + " min ago";
+  }
+  if (!h.length) {
+    const t = el("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: "var(--text-muted)", "font-size": 13 }, svg);
+    t.textContent = "No readings yet";
+    return;
+  }
+  const pathOf = (k) => {
+    let d = "", prevT = null;
+    for (const p of h) {
+      if (p[k] === null || p[k] === undefined) continue;
+      const gap = prevT !== null && p[0] - prevT > 5;        // break the line on gaps over 5 s instead of drawing fake data
+      d += (d === "" || gap ? "M" : "L") + x(p[0]).toFixed(1) + "," + y(p[k]).toFixed(1);
+      prevT = p[0];
+    }
+    return d;
+  };
+  el("path", { d: pathOf(2), fill: "none", stroke: "var(--reference)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+  el("path", { d: pathOf(1), fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+  const last = h[h.length - 1];
+  el("circle", { cx: x(last[0]), cy: y(last[1]), r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--text-muted)", "stroke-width": 1, visibility: "hidden" }, svg);
+  const dot = el("circle", { r: 5, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" }, svg);
+  const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
+  const tip = $("linetip");
+  const hide = () => { hoverLine = null; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); tip.style.display = "none"; };
+  const showAt = (px) => {
+    const r = svg.getBoundingClientRect();
+    let best = h[0], bd = Infinity;
+    for (const p of h) { const d = Math.abs(x(p[0]) - px); if (d < bd) { bd = d; best = p; } }
+    const cx = x(best[0]), cy = y(best[1]);
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); dot.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${hhmmss(best[0])}</b><br><span class="sw" style="background:var(--series-1)"></span>Dose rate <b>${fmt(best[1], 4)}</b> μSv/h<br><span class="sw" style="background:var(--reference)"></span>Background ${fmt(best[2], 4)} μSv/h<br>Count rate ${fmt(best[3], 0)} cps`;
+    tip.style.display = "block";
+    const left = cx * (r.width / W), tw = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(0, left + 12), r.width - tw) + "px";
+    tip.style.top = Math.max(0, cy * (r.height / H) - 40) + "px";
+  };
+  hit.addEventListener("pointermove", (ev) => {
+    const r = svg.getBoundingClientRect();
+    hoverLine = (ev.clientX - r.left) * (W / r.width);
+    showAt(hoverLine);
+  });
+  hit.addEventListener("pointerleave", hide);
+  if (hoverLine !== null) showAt(hoverLine);
+}
+
+function renderBars(st) {
+  const svg = $("barsvg"), box = $("barchart");
+  const W = Math.max(220, box.clientWidth), H = 260, m = { l: 36, r: 8, t: 20, b: 26 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.replaceChildren();
+  const L = st.latest, w = (L && L.window_cps) || [];
+  const yMax = niceMax(Math.max(5, ...w) * 1.1);
+  const y = (v) => H - m.b - (H - m.t - m.b) * (v / yMax);
+  const g = el("g", { class: "axis" }, svg);
+  for (let i = 0; i <= 4; i++) {
+    const v = (yMax * i) / 4, yy = y(v);
+    el("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy, class: i === 0 ? "baseline" : "gridline" }, g);
+    const t = el("text", { x: m.l - 6, y: yy + 4, "text-anchor": "end" }, g); t.textContent = Math.round(v);
+  }
+  const n = 5, slot = (W - m.l - m.r) / n, bw = Math.min(44, slot * 0.56);
+  const tip = $("bartip");
+  for (let i = 0; i < n; i++) {
+    const cx = m.l + slot * (i + 0.5);
+    const lab = el("text", { x: cx, y: H - 6, "text-anchor": "middle" }, g); lab.textContent = "W" + (i + 1);
+    if (!w.length) continue;
+    const v = w[i] || 0, top = y(v), bh = Math.max(0, H - m.b - top), r = Math.min(4, bh);
+    const x0 = cx - bw / 2, base = H - m.b;
+    const d = `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + bw - r}Q${x0 + bw},${top} ${x0 + bw},${top + r}V${base}Z`;
+    el("path", { d: bh > 0 ? d : `M${x0},${base}H${x0 + bw}`, fill: "var(--series-1)", stroke: bh > 0 ? "none" : "var(--series-1)", "stroke-width": 2 }, svg);
+    const vt = el("text", { x: cx, y: top - 6, "text-anchor": "middle", fill: "var(--text-secondary)", "font-size": 11 }, svg); vt.textContent = fmt(v, 0);
+    const hit = el("rect", { x: cx - slot / 2, y: m.t, width: slot, height: H - m.t - m.b, fill: "transparent" }, svg);
+    const showBar = () => {
+      const rr = svg.getBoundingClientRect(), sx = rr.width / W;
+      tip.innerHTML = `<b>Energy window W${i + 1}</b><br>${fmt(v, 0)} cps`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(Math.max(0, (cx + bw / 2) * sx + 8), rr.width - tip.offsetWidth) + "px";
+      tip.style.top = Math.max(0, top * (rr.height / H) - 44) + "px";
+    };
+    hit.addEventListener("pointermove", () => { hoverBar = i; showBar(); });
+    hit.addEventListener("pointerleave", () => { hoverBar = null; tip.style.display = "none"; });
+    if (hoverBar === i) showBar();
+  }
+  if (!w.length) { const t = el("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: "var(--text-muted)", "font-size": 13 }, svg); t.textContent = "No readings yet"; }
+}
+
+function renderInfo(st) {
+  const i = st.info, dl = $("info");
+  dl.replaceChildren();
+  const add = (k, v, badge) => {
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v;
+    if (badge) { const b = document.createElement("span"); b.className = "badge"; b.textContent = badge; dd.appendChild(b); }
+    dl.append(dt, dd);
+  };
+  if (!i) { add("Status", "Shown once the detector connects"); return; }
+  add("Serial number", i.serial_number || "--");
+  add("Firmware", (i.firmware || "--") + (i.firmware_build ? " (" + i.firmware_build + ")" : ""));
+  const cal = i.calibration_date || i.calibration_date_raw || "--";
+  let expired = i.calibration_expired;
+  if (expired === undefined && i.calibration_date) expired = (Date.now() - new Date(i.calibration_date).getTime()) / 864e5 > 365;
+  add("Calibration date", cal, expired ? "EXPIRED" : null);
+  if (i.battery_mV !== undefined) { add("Battery", fmt(i.battery_mV, 0) + " mV"); $("bat").textContent = fmt(i.battery_mV, 0); $("batn").textContent = "read at " + hhmmss(i._time); }
+  if (i.temperature_C !== undefined) { add("Temperature", fmt(i.temperature_C, 0) + " °C"); $("temp").textContent = fmt(i.temperature_C, 0); }
+  if (i.user_alarm_uSv_h !== undefined) add("User alarm threshold", fmt(i.user_alarm_uSv_h, 3) + " μSv/h");
+  if (i.danger_threshold_uSv_h !== undefined) add("Danger threshold", fmt(i.danger_threshold_uSv_h, 2) + " μSv/h");
+  add("Display units", i.display_units || "--");
+  if (st.usbdiag) add("ESP32 USB", st.usbdiag.dock_open ? "Dock connected (full speed)" : (st.usbdiag.connected ? "Device seen, not opened" : "No device"));
+}
+
+
+// Event text comes from the SENSE firmware and the receiver, both written in Chinese.
+// Translate the known messages for display; anything unknown is shown as-is.
+const EN_RULES = [
+  [/^link_lost: ([\d.]+) 秒没收到 ESP32 的有效读数$/, "link_lost: no valid reading from the ESP32 for $1 s"],
+  [/^no_response: (\S+): ([\d.]+s) 内没有收到回复$/, "no_response: $1: no reply within $2"],
+  [/^注意: 校准日期 (\S+)，已超过一年未校准，读数可能有偏差。$/, "Note: calibration date $1, over a year ago; readings may be biased."],
+  [/^pdsgo_esp32 ([\d.]+) — PDS-GO 辐射探测仪读取程序（只读，不修改设备设置）。发 help 查看指令$/, "pdsgo_esp32 $1 — PDS-GO detector reader (read-only, never changes device settings). Send help for commands"],
+  [/^pdsgo_esp32 ([\d.]+)，积木:$/, "pdsgo_esp32 $1, blocks:"],
+  [/^Wi-Fi 已连接，IP (\S+)$/, "Wi-Fi connected, IP $1"],
+  [/^正在连接 Wi-Fi (.*)$/, "Connecting to Wi-Fi $1"],
+  [/^Wi-Fi (".*"): 未连接$/, "Wi-Fi $1: not connected"],
+  [/^USB: 地址 (\d+) = (\S+)，类 (\S+)，(\d+) 个配置$/, "USB: address $1 = $2, class $3, $4 configuration(s)"],
+  [/^USB 主机: 正常，探测仪: 没接上$/, "USB host: OK, detector: not connected"],
+  [/^USB 主机: 正常，探测仪: 已接上$/, "USB host: OK, detector: connected"],
+  [/^USB 主机已启动，等待 PDS-GO 底座接到原生 USB 口$/, "USB host started, waiting for the PDS-GO dock on the native USB port"],
+  [/^最近剂量率: 未收到$/, "Recent dose rate: not received"],
+  [/^对端 (\d+): 从未收到$/, "Peer $1: never heard from"],
+  [/^读取间隔 ([\d.]+) s，自定义报警阈值 未设置$/, "Read interval $1 s, custom alarm threshold: not set"],
+  [/^签名密钥: 已设置，指纹 (\w+)（和电脑上 pdsgo_receiver.py 显示的应该一样）$/, "Signing key: set, fingerprint $1 (should match pdsgo_receiver.py on the Mac)"],
+  [/^UDP 发送到 (\S+)$/, "UDP sending to $1"],
+  [/^时区 (\S+)，未对时（没有 time 字段）$/, "Time zone $1, clock not synced (no time field)"],
+  [/^时区 (\S+)，已对时(.*)$/, "Time zone $1, clock synced$2"],
+  [/^屏幕: 没找到$/, "Display: not found"],
+  [/^CAN: 发 (\d+) 收 (\d+) 错 (\d+) \| 本机 node (\d+)，state (\S+)$/, "CAN: tx $1 rx $2 err $3 | this node $4, state $5"],
+  [/^CAN 驱动就绪：(.*)，本机 node (\d+)（总线通不通看 status）$/, "CAN driver ready: $1, this node $2 (see status for bus health)"],
+  [/^读数 进 (\d+)\s+拒: 保持值 (\d+) 故障 (\d+) fold-back嫌疑 (\d+) 非法 (\d+)$/, "Readings in $1  rejected: held $2 fault $3 fold-back suspect $4 invalid $5"],
+  [/^帧 发 (\d+) 收 (\d+) 丢 (\d+) 坏 (\d+) 杂 (\d+)\s+最大间隔 (\d+) ms\s+僵死自愈 (\d+) 次$/, "Frames tx $1 rx $2 lost $3 bad $4 junk $5  max gap $6 ms  stall recoveries $7"],
+  [/^tmx\[(\w+)\] 矩阵单元就绪：(.*)，从 NVS 续跑$/, "tmx[$1] matrix unit ready: $2, resumed from NVS"],
+];
+function en(t) {
+  if (!t) return t;
+  for (const [re, rep] of EN_RULES) if (re.test(t)) return t.replace(re, rep);
+  return t;
+}
+
+function renderEvents(st) {
+  const ul = $("events");
+  ul.replaceChildren();
+  const evs = st.events || [];
+  if (!evs.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "None"; ul.appendChild(li); return; }
+  for (const e of evs) {
+    const li = document.createElement("li");
+    const t = document.createElement("span"); t.className = "t"; t.textContent = e.time ? hhmmss(e.time) : "";
+    const s = document.createElement("span"); s.className = e.kind === "error" ? "err" : "log"; s.textContent = en(e.text);
+    li.append(t, s); ul.appendChild(li);
+  }
+}
+
+function renderTable(st) {
+  const tb = $("rows");
+  tb.replaceChildren();
+  for (const r of st.recent || []) {
+    const tr = document.createElement("tr");
+    const w = r.window_cps || [];
+    const flags = [...(r.alarms || []).map((a) => ALARM_ZH[a] || a), ...(r.faults || []).map((f) => FAULT_ZH[f] || f)];
+    for (const v of [hhmmss(r.time), fmt(r.dose_rate_uSv_h, 4), fmt(r.background_uSv_h, 4), fmt(r.cps, 0), ...[0, 1, 2, 3, 4].map((k) => fmt(w[k], 0)), flags.join("、") || "—"]) {
+      const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  }
+}
+
+function render() {
+  if (!state) return;
+  renderHero(state); renderLine(state); renderBars(state); renderInfo(state); renderEvents(state); renderTable(state);
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state", { cache: "no-store" });
+    state = await r.json();
+    render();
+  } catch (e) {
+    setStatus("serious", "!", "Receiver is not running");
+    $("herometa").textContent = "Page cannot reach pdsgo_receiver.py";
+  }
+}
+// charts redraw every second and replace their children; mouseleave sits on the stable frame so the tooltip can close
+$("linechart").addEventListener("pointerleave", () => { hoverLine = null; $("linetip").style.display = "none"; render(); });
+$("barchart").addEventListener("pointerleave", () => { hoverBar = null; $("bartip").style.display = "none"; });
+poll();
+setInterval(poll, 1000);
+window.addEventListener("resize", render);
+</script>
+</body>
+</html>

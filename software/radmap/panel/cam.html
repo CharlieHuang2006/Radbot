@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot camera</title>
+<style>
+:root{--bg:#f4f4f2;--card:#fcfcfb;--bd:#e4e3df;--tx:#1d1d1b;--mut:#6b6a65;--acc:#2a6fdb}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--bd:#33332f;--tx:#ecebe6;--mut:#9a988f;--acc:#6aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Helvetica Neue",sans-serif;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;max-width:900px}
+video{width:100%;border-radius:8px;background:#000;display:block}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:15px;cursor:pointer}
+select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px}
+.mut{color:var(--mut);font-size:13px}.row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+</style></head><body>
+<div class="card"><div class="row"><button id="go">Start camera</button><select id="dev"></select><span class="mut" id="msg">Click Start, then allow camera access.</span></div>
+<video id="v" autoplay playsinline muted></video></div>
+<script>
+const $=id=>document.getElementById(id);let stream=null;
+async function start(){try{
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  const id=$('dev').value;stream=await navigator.mediaDevices.getUserMedia({video:id?{deviceId:{exact:id},width:{ideal:1280},height:{ideal:720}}:{width:{ideal:1280},height:{ideal:720}},audio:false});
+  $('v').srcObject=stream;const t=stream.getVideoTracks()[0],st=t.getSettings();$('msg').textContent=t.label+'  '+st.width+'x'+st.height;
+  const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');const cur=t.getSettings().deviceId;
+  $('dev').innerHTML=ds.map(d=>`<option value="${d.deviceId}" ${d.deviceId===cur?'selected':''}>${d.label||'camera'}</option>`).join('');
+}catch(e){$('msg').textContent='Camera error: '+e.name+' — '+e.message}}
+$('go').onclick=start;$('dev').onchange=start;
+</script></body></html>

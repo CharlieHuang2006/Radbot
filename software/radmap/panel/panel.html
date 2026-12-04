@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器人面板</title>
+<style>
+:root{--bg:#f4f4f2;--card:#fcfcfb;--bd:#e4e3df;--tx:#1d1d1b;--mut:#6b6a65;--ok:#2f8f5b;--bad:#c4402f;--acc:#2a6fdb;--btn:#ecebe7}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--bd:#33332f;--tx:#ecebe6;--mut:#9a988f;--ok:#4cc38a;--bad:#ef6b5b;--acc:#6aa2ff;--btn:#2b2b28}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"PingFang SC",sans-serif;padding:16px}
+h1{font-size:18px;font-weight:500;margin:0 0 12px}.grid{display:grid;gap:12px;grid-template-columns:1fr;max-width:900px}
+@media(min-width:760px){.grid{grid-template-columns:1.4fr 1fr}.wide{grid-column:1/3}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.big{font-size:44px;font-weight:500;letter-spacing:-1px}.unit{font-size:14px;color:var(--mut);margin-left:4px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;border:1px solid var(--bd)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut);font-size:13px}
+canvas{width:100%;height:200px;display:block}
+.pad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,64px);gap:8px;justify-content:center;margin:6px 0}
+button{background:var(--btn);color:var(--tx);border:1px solid var(--bd);border-radius:10px;font-size:20px;cursor:pointer;user-select:none;touch-action:none}
+button:active,button.on{background:var(--acc);color:#fff}button.stop{background:var(--bad);color:#fff;font-size:15px}
+label{font-size:13px;color:var(--mut)}input[type=range]{width:100%}
+</style></head><body>
+<h1>机器人面板</h1>
+<div class="grid">
+ <div class="card"><div class="mut">剂量率</div><div><span class="big" id="r">--</span><span class="unit">µSv/h</span></div>
+  <div><span class="pill" id="st">连接中</span> <span class="mut" id="age"></span></div></div>
+ <div class="card"><div class="mut">遥控（按住才动，松开就停；键盘 W A S D / 空格）</div>
+  <div class="pad">
+   <span></span><button id="bf">▲</button><span></span>
+   <button id="bl">◀</button><button class="stop" id="bs">停</button><button id="br">▶</button>
+   <span></span><button id="bb">▼</button><span></span></div>
+  <label>速度 <span id="sv">0.30</span></label><input type="range" id="sp" min="0.1" max="0.5" step="0.05" value="0.3">
+  <div class="mut" id="cmd">v=0.00 w=0.00</div><div class="bad" id="blk"></div></div>
+ <div class="card wide"><div class="mut">机器人状态（每秒问一次，签名通信）</div>
+  <div id="rb" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px"></div></div>
+ <div class="card wide"><div class="mut">最近 5 分钟读数（红线 = 本地保险阈值）</div><canvas id="c"></canvas></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let hist=[],cur={v:0,w:0},timer=null;
+async function drive(v,w){cur={v,w};try{await fetch('/api/drive',{method:'POST',body:JSON.stringify({v,w})})}catch(e){}}
+function hold(btn,fn){const go=e=>{e.preventDefault();btn.classList.add('on');const s=+$('sp').value;const [v,w]=fn(s);drive(v,w);clearInterval(timer);timer=setInterval(()=>drive(v,w),100)};
+ const end=e=>{btn.classList.remove('on');clearInterval(timer);timer=null;drive(0,0)};
+ btn.addEventListener('pointerdown',go);['pointerup','pointerleave','pointercancel'].forEach(t=>btn.addEventListener(t,end))}
+hold($('bf'),s=>[s,0]);hold($('bb'),s=>[-s,0]);hold($('bl'),s=>[0,s*1.3]);hold($('br'),s=>[0,-s*1.3]);
+$('bs').onclick=()=>drive(0,0);$('sp').oninput=e=>$('sv').textContent=(+e.target.value).toFixed(2);
+const keys={w:'bf',s:'bb',a:'bl',d:'br'};const down=new Set();
+addEventListener('keydown',e=>{if(e.key===' '){drive(0,0);return}const b=keys[e.key.toLowerCase()];if(b&&!down.has(b)){down.add(b);$(b).dispatchEvent(new PointerEvent('pointerdown'))}});
+addEventListener('keyup',e=>{const b=keys[e.key.toLowerCase()];if(b){down.delete(b);$(b).dispatchEvent(new PointerEvent('pointerup'))}});
+addEventListener('blur',()=>{drive(0,0)});
+async function tick(){try{const s=await (await fetch('/api/status')).json();
+ if(s.reading!=null){$('r').textContent=s.reading.toFixed(3);hist.push([Date.now(),s.reading]);const t0=Date.now()-300000;hist=hist.filter(p=>p[0]>t0)}
+ const live=s.ok&&s.age!=null&&s.age<5;$('st').textContent=live?(s.reading>=s.stop?'超限':'正常'):'数据中断';$('st').className='pill '+(live&&s.reading<s.stop?'ok':'bad');
+ $('age').textContent=s.age!=null?'更新于 '+s.age.toFixed(1)+' 秒前':'';$('blk').textContent=s.blocked||'';$('cmd').textContent=`v=${cur.v.toFixed(2)} w=${cur.w.toFixed(2)}`;
+ showRobot(s.robot);draw(s.stop)}catch(e){$('st').textContent='面板服务断开';$('st').className='pill bad'}}
+function showRobot(r){const el=$('rb');const cell=(k,v,bad)=>`<div style="background:var(--btn);border-radius:8px;padding:6px 10px"><span class="mut">${k}</span><div class="${bad===true?'bad':bad===false?'ok':''}" style="font-weight:500">${v}</div></div>`;
+ if(!r){el.innerHTML=cell('机器人','离线 / 无回复',true);return}
+ el.innerHTML=cell('机器人','在线',false)+cell('舵机板 PCA9685',r.pca_online?'在线':'未找到',!r.pca_online)+cell('S3 链路',r.s3_age_ms>=0&&r.s3_age_ms<5000?`在线（${r.s3_lines} 行）`:'无数据',!(r.s3_age_ms>=0&&r.s3_age_ms<5000))
+ +cell('前进许可',r.inhibit?'已禁止':'允许',r.inhibit)+cell('Wi-Fi 信号',r.rssi+' dBm')+cell('指令 收/拒',r.rx_ok+' / '+r.rx_bad,r.rx_bad>0?true:undefined)
+ +cell('当前输出',`v=${r.drive_v} w=${r.drive_w} (${r.why})`)+cell('运行时间',Math.round(r.up_ms/1000)+' 秒')}
+function draw(stop){const c=$('c'),d=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);
+ const css=getComputedStyle(document.documentElement);const mut=css.getPropertyValue('--mut'),acc=css.getPropertyValue('--acc'),bad=css.getPropertyValue('--bad'),bd=css.getPropertyValue('--bd');
+ const max=Math.max(1,...hist.map(p=>p[1]))*1.3,pl=44,pb=18,pw=W-pl-8,ph=H-pb-8,now=Date.now();
+ g.strokeStyle=bd;g.fillStyle=mut;g.font='11px sans-serif';for(let i=0;i<=4;i++){const y=8+ph*i/4;g.beginPath();g.moveTo(pl,y);g.lineTo(W-8,y);g.stroke();g.fillText((max*(1-i/4)).toFixed(2),4,y+4)}
+ g.fillText('-5 分钟',pl,H-4);g.fillText('现在',W-34,H-4);
+ if(stop<max){const y=8+ph*(1-stop/max);g.strokeStyle=bad;g.setLineDash([5,4]);g.beginPath();g.moveTo(pl,y);g.lineTo(W-8,y);g.stroke();g.setLineDash([])}
+ g.strokeStyle=acc;g.lineWidth=1.6;g.beginPath();hist.forEach((p,i)=>{const x=pl+pw*(1-(now-p[0])/300000),y=8+ph*(1-p[1]/max);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+setInterval(tick,1000);tick();
+</script></body></html>

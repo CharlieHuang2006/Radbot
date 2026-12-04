@@ -1,0 +1,7 @@
+dependencies:
+  espressif/usb_host_uvc:
+    version: '*'
+  # 2026-11-18：mDNS → Mac 用 http://vision.local/ 找到 VISION，不用在路由器固定 IP
+  espressif/mdns:
+    version: '^1.4'
+  idf: '>=5.0'

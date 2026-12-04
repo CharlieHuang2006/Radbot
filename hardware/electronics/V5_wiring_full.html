@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v5 整车接线图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef2f6; --paper-2:#e3e9f0; --ink:#13213a; --ink-2:#4a5a74; --ink-3:#8b98ad; --line:#c4cdd9;
+  --v74:#c8102e; --v6:#d9820b; --v5:#6b40b8; --sig:#1f6fb5; --can:#0f8a6e; --gnd:#1b1f27; --usb:#5b6b85; --bus:#8e2a8e;
+  --warn-bg:#fde8ec; --board:#ffffff; --board-edge:#13213a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Barlow","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;font-size:14px;line-height:1.45}
+header{padding:28px 32px 18px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end}
+header h1{margin:0;font-family:"Barlow Condensed","PingFang SC",sans-serif;font-weight:600;font-size:34px;letter-spacing:.01em;line-height:1}
+header h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:14px;color:var(--ink-2);margin-top:8px;letter-spacing:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13px;color:var(--ink-2)}
+.legend i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.legend i.d{border-top-style:dashed}
+.legend b{font-weight:500;color:var(--ink)}
+main{padding:16px 32px 40px;overflow-x:auto}
+svg{display:block;max-width:none}
+svg text{font-family:"Barlow","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif}
+.sec{font-family:"Barlow Condensed","PingFang SC",sans-serif;font-weight:600;font-size:19px;fill:var(--ink)}
+.sub{font-size:12px;fill:var(--ink-2)}
+.tiny{font-size:11px;fill:var(--ink-3)}
+.board{fill:var(--board);stroke:var(--board-edge);stroke-width:1.6}
+.module{fill:var(--paper-2);stroke:var(--ink-2);stroke-width:1.2}
+.servo{fill:#fff4ec;stroke:var(--v6);stroke-width:1.2}
+.sts{fill:#fbe9ec;stroke:var(--v74);stroke-width:1.2}
+.stp{fill:#f1ebfb;stroke:var(--v5);stroke-width:1.2}
+.btitle{font-family:"Barlow Condensed","PingFang SC",sans-serif;font-weight:600;font-size:17px;fill:var(--ink)}
+.bnote{font-size:11.5px;fill:var(--ink-2)}
+.pin{fill:#fff;stroke:var(--ink-2);stroke-width:1}
+.pinno{font-size:10.5px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.pinlab{font-size:11.5px;fill:var(--ink)}
+.w{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.w.v74{stroke:var(--v74);stroke-width:3}.w.v6{stroke:var(--v6);stroke-width:3}.w.v5{stroke:var(--v5);stroke-width:2.6}
+.w.sig{stroke:var(--sig);stroke-width:1.7}.w.can{stroke:var(--can);stroke-width:2.2}.w.gnd{stroke:var(--gnd);stroke-width:2.2}
+.w.usb{stroke:var(--usb);stroke-width:2.2;stroke-dasharray:7 4}.w.bus{stroke:var(--bus);stroke-width:2}
+.w.wifi{stroke:var(--sig);stroke-width:1.4;stroke-dasharray:2 4}
+.w.todo{stroke-dasharray:5 4;opacity:.75}
+.wl{font-size:11px;fill:var(--ink-2)}
+.warn{fill:var(--v74);font-weight:600;font-size:12px}
+.part{fill:#fff;stroke:var(--ink-2);stroke-width:1}
+.star{fill:var(--gnd)}
+.arrow{fill:var(--ink-2)}
+.joint{fill:none;stroke:var(--sig);stroke-width:1.2;stroke-dasharray:5 3}
+footer{padding:0 32px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px 40px;max-width:1700px}
+footer h2{font-family:"Barlow Condensed","PingFang SC",sans-serif;font-weight:600;font-size:19px;margin:0 0 8px;padding-top:12px;border-top:2px solid var(--ink)}
+footer table{border-collapse:collapse;width:100%;font-size:13px}
+footer td,footer th{padding:5px 8px 5px 0;vertical-align:top;border-bottom:1px solid var(--line);text-align:left}
+footer th{font-weight:600;color:var(--ink-2)}
+footer td:first-child{white-space:nowrap;font-weight:600}
+footer ol{margin:0;padding-left:20px}
+footer li{margin:4px 0}
+.k{color:var(--v74);font-weight:600}
+@media print{header,main,footer{padding:10px 16px} main{overflow:visible}}
+</style>
+</head>
+<body>
+<header>
+  <h1>v5 整车接线图<small>r5 臂 + STS 主动悬挂，三块 ESP32-S3，2026-11-13。与 ELECTRICAL_V5.md 同步，改线先改那张表</small></h1>
+  <div class="legend">
+    <span><i style="border-color:var(--v74)"></i><b>7.4 V</b> 直通</span>
+    <span><i style="border-color:var(--v6)"></i><b>6 V</b> 舵机</span>
+    <span><i style="border-color:var(--v5)"></i><b>5 V</b> 逻辑</span>
+    <span><i style="border-color:var(--sig)"></i><b>3V3 / 信号</b></span>
+    <span><i style="border-color:var(--bus)"></i><b>STS 总线</b>（悬挂）</span>
+    <span><i style="border-color:var(--can)"></i><b>CAN</b></span>
+    <span><i class="d" style="border-color:var(--usb)"></i><b>USB</b></span>
+    <span><i style="border-color:var(--gnd)"></i><b>GND</b></span>
+    <span><i class="d" style="border-color:var(--ink-3)"></i>虚线 = 未到货 / 待定</span>
+  </div>
+</header>
+<main><svg id="d" xmlns="http://www.w3.org/2000/svg"></svg></main>
+<footer>
+  <section>
+    <h2>执行器总表（16 路 PCA 用满）</h2>
+    <table>
+      <tr><th>件</th><th>数量</th><th>信号</th><th>电</th></tr>
+      <tr><td>轮 MG996R 360°</td><td>4</td><td>PCA ch0–3</td><td>6 V 底盘</td></tr>
+      <tr><td>转向 MG90S</td><td>4</td><td>PCA ch4–7</td><td>6 V 底盘</td></tr>
+      <tr><td>① 偏航 / ② 肩 MG996R</td><td>2</td><td>PCA ch11 / ch12</td><td>6 V 臂</td></tr>
+      <tr><td>③ 肘 / ④ 腕 MG90S</td><td>2</td><td>PCA ch9 / ch10</td><td>6 V 臂</td></tr>
+      <tr><td>⑤ 滚转 28BYJ-48</td><td>1</td><td>MOVE GPIO38–41 → ULN2003</td><td>5 V</td></tr>
+      <tr><td>⑥ 开合 28BYJ-48</td><td>1</td><td>PCA ch13–15 + ch8 → ULN2003</td><td>5 V</td></tr>
+      <tr><td>悬挂 STS3215</td><td>2</td><td>MOVE UART2 6/7，ID 1 前 / 2 后</td><td>7.4 V 直通</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>板间线束针序</h2>
+    <table>
+      <tr><th>接头</th><th>1</th><th>2</th><th>3</th><th>4</th><th>两端</th></tr>
+      <tr><td>J-LINK</td><td>SENSE 43 TX</td><td>GND</td><td>5 V（可不接）</td><td>预留 44↔17</td><td>SENSE → MOVE 1</td></tr>
+      <tr><td>J-CAN</td><td>CANH</td><td>CANL</td><td>GND</td><td>—</td><td>三节点，双绞，两端 120 Ω</td></tr>
+      <tr><td>J-I2C</td><td>3V3</td><td>GND</td><td>SDA 8</td><td>SCL 9</td><td>MOVE → PCA / OLED / IMU</td></tr>
+      <tr><td>J-STS</td><td><span class="k">GND 黑</span></td><td><span class="k">7.4 V 红</span></td><td>信号 白（1 kΩ 后）</td><td>—</td><td>MOVE → 悬挂；按舵机线序，和别的头故意不同</td></tr>
+      <tr><td>J-RTK</td><td>5 V</td><td>GND</td><td>RX 15</td><td>TX 16</td><td>另加 PPS 14 单线</td></tr>
+      <tr><td>J-ARM</td><td colspan="4">XT30：6 V / GND；6P：信号地、ch9、ch10、ch11、ch12；两个 5P：两只 28BYJ-48 线圈（ULN2003 在夹层）；相机 USB 另走</td><td>夹层 → arm_deck</td></tr>
+      <tr><td>J-SUSP</td><td><span class="k">GND 黑</span></td><td><span class="k">7.4 V 红</span></td><td>STS 白</td><td>—</td><td>deck 下：前轴 STS → 后轴 STS</td></tr>
+      <tr><td>舵机 3P</td><td>信号</td><td>6 V</td><td>GND</td><td>—</td><td>PCA 排针只取信号</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>三条轨的峰值</h2>
+    <table>
+      <tr><th>轨</th><th>正常</th><th>峰值</th><th>说明</th></tr>
+      <tr><td>7.4 V</td><td>≈1.2 A</td><td>5.4 A</td><td>悬挂一直扛车重（估，要实测）；10 A 保险</td></tr>
+      <tr><td>6 V 底盘</td><td>1.3 A</td><td>12.8 A</td><td>4 轮 + 4 转向堵转；BEC 8 A + 2200 µF 顶毫秒峰</td></tr>
+      <tr><td>6 V 臂</td><td>1.5 A</td><td>6.4 A</td><td>偏航 + 肩 MG996R，肘 + 腕 MG90S；臂只在停车时动</td></tr>
+      <tr><td>5 V</td><td>0.6 A</td><td>2.0 A</td><td>三块板 + PDS-GO + UVC 相机 + 两只 28BYJ-48（0.5）；充电宝 3.3 A</td></tr>
+    </table>
+    <p style="margin:10px 0 0;font-size:13px;color:var(--ink-2)">轮子堵转时臂必须 stow，臂动时轮速为 0：两路同时堵转不在设计工况内。步进停着就断相，不然每只白耗 0.25 A。</p>
+  </section>
+  <section>
+    <h2>装完必测（万用表，按顺序）</h2>
+    <ol>
+      <li>断电：6 V 正 ↔ 5 V 正 / 3V3 / 7.4 V 正 全部开路</li>
+      <li>空载 BEC 输出 6.00 ± 0.05 V，先调再接舵机</li>
+      <li>I2C 扫描：0x40、0x3C、0x68 三个都在</li>
+      <li>5V 脚 ↔ USB VBUS 二极管档 0.2–0.5 V；直通则两路电源永不同时上</li>
+      <li>四轮同时启动，MG996R 端子压降 &lt;0.4 V，超了加第二路 BEC 只带臂</li>
+      <li>臂两只 MG996R + 两只 MG90S 同动，6 V 母线压降 &lt;0.4 V</li>
+      <li>两只 STS 同时堵转，7.4 V 端子 ≥7.0 V；车停 70 mm 时每只保持电流 &lt;0.6 A</li>
+      <li>断电 CANH ↔ CANL = 60 Ω（120 = 少一个终端，40 = 多一个）</li>
+      <li>星点 ↔ 各板 GND &lt;0.05 Ω</li>
+    </ol>
+  </section>
+  <section>
+    <h2>上电顺序与三条规矩</h2>
+    <ol>
+      <li>先充电宝（逻辑）→ OLED 亮、PCA 应答、bootlock 2.6 s 归位 → 再插 XT60（动力）。断电反过来：拔 XT60 → 臂 stow → 拔充电宝。</li>
+      <li>舵机电一律从 6 V 母线端子排取；PCA 排针只走信号，轮子 8 路永远不插排针。</li>
+      <li>星点只有一个：LiPo− / BEC− / 5 V− / 7.4 V− / 6 V− 各自一根线汇到配电板一个螺钉。</li>
+      <li>PCA 的 VCC 接 5 V 是唯一一次就能烧掉 S3 的错误；USB 与 5V 脚方向必须实测。</li>
+    </ol>
+    <p style="margin:10px 0 0;font-size:13px;color:var(--ink-2)">STS 总线走路线 B 前先拔 J-TMX（MOVE 6/7 ↔ SENSE 17/18）并关 TMX_ENABLE；CAN 收发器到了再把矩阵搬上 CAN。</p>
+  </section>
+</footer>
+<script>
+const NS="http://www.w3.org/2000/svg", svg=document.getElementById("d");
+const W=1860, H=1440; svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("width",W); svg.setAttribute("height",H);
+function el(n,a,txt){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;}
+function T(x,y,s,cls="pinlab",extra={}){return el("text",{x,y,class:cls,...extra},s);}
+const A={};
+function board(id,x,y,w,h,title,note,pinsL,pinsR){
+  el("rect",{x,y,width:w,height:h,rx:3,class:"board"});
+  el("rect",{x,y,width:w,height:26,fill:"var(--ink)",rx:3}); el("rect",{x,y:y+20,width:w,height:6,fill:"var(--ink)"});
+  T(x+10,y+18,title,"btitle",{fill:"#fff"}); if(note) T(x+10,y+42,note,"bnote");
+  const put=(pins,side)=>pins.forEach((p,i)=>{
+    const py=y+60+i*20, px=side==="L"?x:x+w;
+    el("rect",{x:px-10,y:py-8,width:20,height:16,class:"pin",rx:2}); T(px,py+4,p[0],"pinno");
+    T(side==="L"?px+15:px-15,py+4,p[1],"pinlab",{"text-anchor":side==="L"?"start":"end"});
+    A[id+":"+p[0]]=[px+(side==="L"?-10:10),py];
+  });
+  if(pinsL)put(pinsL,"L"); if(pinsR)put(pinsR,"R");
+}
+function part(id,x,y,w,h,title,note,cls="module",note2){
+  el("rect",{x,y,width:w,height:h,rx:3,class:cls}); T(x+8,y+17,title,"pinlab",{"font-weight":"600"});
+  if(note)T(x+8,y+32,note,"tiny"); if(note2)T(x+8,y+45,note2,"tiny");
+  A[id+":l"]=[x,y+h/2];A[id+":r"]=[x+w,y+h/2];
+}
+function wire(cls,pts,label,lx,ly){
+  const P=pts.map(p=>typeof p==="string"?A[p]:p);
+  el("polyline",{points:P.map(p=>p.join(",")).join(" "),class:"w "+cls});
+  if(label)T(lx??P[0][0]+6,ly??P[0][1]-5,label,"wl");
+}
+function dot(x,y,c){el("circle",{cx:x,cy:y,r:3.2,fill:c});}
+function section(x,y,s,sub){T(x,y,s,"sec"); if(sub)T(x,y+16,sub,"sub");}
+const C1=470, BW=400, C2=990, PW=300, X4=1308, C3=1480;
+
+// ================= ① 电源 =================
+section(20,28,"① 电源树与地","星点只有一个，各轨负极各自一根线回来");
+part("lipo",20,60,150,52,"2S LiPo 7.4 V","112 g，2100–2600 mAh，XT60","part");
+part("fuse",200,66,80,40,"10 A 保险","主回路","part");
+part("star",310,60,120,52,"配电板","7.4 V 正排 + GND 星点","part");
+dot(370,112,"var(--gnd)"); T(378,116,"★ 星点","tiny");
+wire("v74",["lipo:r","fuse:l"]); wire("v74",["fuse:r","star:l"]);
+part("bec",470,60,150,52,"6 V BEC 8 A","调到 6.00 V 再接舵机","part","2200 µF ∥ 100 nF 在输出端");
+wire("v74",["star:r","bec:l"]);
+part("bus6",660,52,190,68,"6 V 母线端子排","12 位，底盘 / 臂 两条支路分别引出","part","每个舵机头 100 µF");
+wire("v6",["bec:r","bus6:l"]);
+part("bank",20,140,150,52,"充电宝 5 V 3.3 A","USB-C 引出线","part");
+part("bus5",200,140,230,52,"5 V 轨 = MOVE 5V 脚","充电宝只插 MOVE USB-C；三板 5V 并联，20 AWG 星形","part","J-5V 可拔；烧录先拔充电宝");
+wire("v5",["bank:r","bus5:l"]);
+wire("v74",[[430,72],[450,72],[450,40],[1450,40],[1450,126],[C3,126]],"7.4 V 直通 20 AWG → deck 下 STS 悬挂，前 → 后菊花链，470 µF 在末端",560,36);
+wire("v6",[[850,70],[1464,70],[1464,746],[C3,746]],"6 V 臂支路 18 AWG → J-ARM",900,66);
+wire("v6",[[850,104],[930,104],[930,235],[1440,235],[1440,626],[C3,626]],"6 V 底盘支路 22 AWG ×8",940,130);
+wire("v5",[[430,160],[444,160],[444,346],[C1-10,346]]);
+wire("v5",[[444,346],[444,844],[C1-10,844]]);
+wire("v5",[[444,844],[444,1194],[C1-10,1194]]);
+wire("v5",[[430,180],[640,180]]); T(646,184,"→ 5 V 网络标签：两块 ULN2003（步进电源，0.5 A）","tiny");
+T(300,214,"充电宝 → MOVE USB-C → MOVE 5V 脚 → SENSE / VISION / ULN2003 各一根（全部过 MOVE 的 VBUS→5V，§3.1）","tiny");
+wire("gnd",[[370,112],[370,230],[428,230],[428,1214]]); wire("gnd",[[428,366],[C1-10,366]]); wire("gnd",[[428,864],[C1-10,864]]); wire("gnd",[[428,1214],[C1-10,1214]]);
+wire("gnd",[[370,230],[20,230]]); T(26,246,"GND 星点（示意）：LiPo−，BEC−，5 V−，6 V 排−，7.4 V− 各一根","tiny");
+
+// ================= ⑥ 悬挂 (右上) =================
+section(C3,28,"⑥ STS3215 主动悬挂（deck 下）","从臂上撤下：前后各一，车高 35~105，俯仰调平");
+part("sts1",C3,104,160,46,"STS3215 #1  前轴  ID 1","sts_mount + lever 50 → beam","sts");
+part("sts2",C3+180,104,160,46,"STS3215 #2  后轴  ID 2","链末端，470 µF","sts");
+wire("bus",[[C3+160,138],[C3+180,138]]);
+T(C3,170,"测量态车高锁 70（探头几何），杠杆落硬限位卸力","tiny");
+T(C3,184,"ID 先 1 后 2；线序 黑 GND / 红 V+ / 白 信号，反了直接烧","warn");
+
+// ================= ② MOVE =================
+section(C1,262,"② MOVE  Freenove ESP32-S3 N8R8","运动、执行器、失效保护；一个闭环不跨总线");
+board("mv",C1,286,BW,350,"MOVE  S3 N8R8","8 MB flash + 8 MB OPI PSRAM（GPIO33–37 不可用）",
+ [["5V","5 V 脚 = 5 V 轨起点（USB-C ← 充电宝）"],["G","GND"],["1","UART1 RX ← SENSE 43 hazard"],["17","UART1 TX 空"],["4","CAN TX → 收发器"],["5","CAN RX"],["10","LiPo ADC（100k/39k）"],["43","UART0 ↔ CH343 日志"],["44","UART0"],["48","板载 RGB"]],
+ [["8","I2C SDA 400 kHz"],["9","I2C SCL"],["7","UART2 TX → STS 悬挂（串 1 kΩ）"],["6","UART2 RX ← STS 总线"],["38","⑤ 滚转 ULN2003 IN1"],["39","IN2"],["40","IN3"],["41","IN4"],["19","USB D−（只烧录）"],["20","USB D+"],["11","空闲 → v5.1 编码器"],["12","空闲 → v5.1 编码器"],["13","空闲 → 快换板感应"],["21","空闲 → PCA OE 急停（可选）"]]);
+board("pca",C2,286,PW,400,"PCA9685  0x40  16 路 50 Hz","VCC = 3V3，V+ 悬空，OE = GND，排针只出信号",
+ [["3V3","VCC ← MOVE 3V3"],["G","GND"],["SDA","← MOVE 8"],["SCL","← MOVE 9"]],
+ [["0","左前轮 MG996R 360°"],["1","右前轮（镜像）"],["2","左后轮"],["3","右后轮"],["4","转向 左前 MG90S"],["5","转向 右前"],["6","转向 左后"],["7","转向 右后"],["8","⑥ 开合 ULN2003 IN4"],["9","③ 肘 MG90S（2:1 齿轮）"],["10","④ 腕 MG90S"],["11","① 偏航 MG996R"],["12","② 肩 MG996R"],["13","⑥ 开合 IN1"],["14","⑥ 开合 IN2"],["15","⑥ 开合 IN3"]]);
+wire("sig",["mv:8",[920,346],[920,386],"pca:SDA"]); wire("sig",["mv:9",[928,366],[928,406],"pca:SCL"]);
+wire("sig",[[C1+BW,330],[940,330],[940,346],[C2-10,346]]); T(C1+BW+6,324,"3V3（细线）","wl");
+wire("bus",["mv:7",[900,386],[900,262],[1456,262],[1456,138],[C3,138]],"STS 半双工：GPIO7 —1 kΩ→ 总线 ←直连 GPIO6，4.7 k 上拉 3V3，1 Mbaud，先拔 J-TMX",1010,276);
+wire("bus",["mv:6",[900,406]]);
+// 滚转步进: GPIO38-41 束线 → ULN#1
+for(const y of [426,446,466,486]) wire("sig",[[C1+BW+10,y],[908,y]]);
+wire("sig",[[908,426],[908,700],[X4-6,700],[X4-6,718],[X4,718]],"×4",912,620);
+part("uln1",X4,692,140,52,"ULN2003 #1 → ⑤ 滚转","IN1–4 ← MOVE 38–41","module","5 V，停着四路全 0");
+part("uln2",X4,604,140,52,"ULN2003 #2 → ⑥ 开合","IN1–3 ← ch13–15，IN4 ← ch8","module","5 V，满开/满关当数字脚");
+for(const y of [606,626,646]) wire("sig",[[C2+PW+10,y],[X4,y]]);
+wire("sig",[[C2+PW+10,506],[1300,506],[1300,650],[X4,650]]);
+for(const y of [604,692]){ wire("v5",[[X4+120,y],[X4+120,y-10]]); T(X4+126,y-3,"5 V","wl"); }
+// OLED / IMU
+part("oled",C2,708,140,46,"OLED SSD1306  0x3C","3V3，与 PCA 同 8/9");
+part("imu",C2+156,708,140,46,"IMU1 MPU6050  0x68","航向，失速，X-lock");
+wire("sig",[[920,386],[920,731],[C2,731]]); wire("sig",[[C2+140,731],[C2+156,731]]);
+T(C2,772,"I2C 三根线 ≤30 cm 绞一起；上拉 10 k ∥ 4.7 k ≈ 3.2 k；丢包先降 100 kHz","tiny");
+// 底盘舵机
+section(C3,262,"底盘舵机","6 V 母线供电，排针只取信号");
+const chs=[["左前轮","MG996R CR"],["右前轮","MG996R CR"],["左后轮","MG996R CR"],["右后轮","MG996R CR"],["转向 左前","MG90S"],["转向 右前","MG90S"],["转向 左后","MG90S"],["转向 右后","MG90S"]];
+chs.forEach((c,i)=>{const y=346+i*34; part("s"+i,C3,y-12,180,28,c[0]+"  "+c[1],null,"servo");
+  wire("sig",[[C2+PW+10,346+i*20],[1316+i*5,346+i*20],[1316+i*5,y+2],[C3,y+2]]);});
+wire("gnd",[[1448,240],[1448,632],[C3,632]]);
+T(C3+4,622,"6 V / GND ← 母线 22 AWG，每只一对，100 µF 就近","tiny");
+part("can1",C1,656,150,52,"SN65HVD230 #1","3V3，Rs=GND，120 Ω 终端 ✔");
+wire("sig",["mv:4",[462,426],[462,672],[C1,672]]); wire("sig",["mv:5",[468,446],[468,684],[C1,684]]);
+wire("sig",[[C1-10,466],[436,466],[436,86]],"LiPo 分压 → GPIO10",330,300);
+
+// ================= CAN 干线 =================
+T(236,700,"CAN 500 kbit/s","sec"); T(236,718,"CANH/CANL 双绞 + GND，stub ≤0.3 m","sub");
+T(236,738,"120 Ω：MOVE 端 + 末端（VISION）","sub"); T(236,754,"断电量 CANH–CANL = 60 Ω","sub");
+wire("can",[[330,678],[C1,678]]); wire("can",[[330,1058],[C1,1058]]); wire("can",[[330,678],[330,1058]]);
+wire("can todo",[[330,1058],[330,1336],[C1,1336]]);
+T(340,672,"节点 1","tiny"); T(340,1052,"节点 2","tiny"); T(340,1330,"节点 3","tiny");
+
+// ================= ③ SENSE =================
+section(C1,760,"③ SENSE  Freenove ESP32-S3 N16R8","测量、定位、对 Mac 的链路");
+board("se",C1,784,BW,232,"SENSE  S3 N16R8","USB 主机口给 PDS-GO；5 V 必须来自端子排",
+ [["5V","5 V 脚 ← MOVE 5V（并联）"],["G","GND"],["43","UART0 TX → MOVE 1（hazard 115200）"],["44","UART0 RX，CH343"],["4","CAN TX"],["5","CAN RX"],["21","OLED2 SDA"],["47","OLED2 SCL"]],
+ [["19","USB D− → PDS-GO 底座"],["20","USB D+"],["15","UART1 RX ← RTK TX"],["16","UART1 TX → RTK RX"],["14","PPS 中断 ← RTK"],["17","UART2 矩阵 ↔ MOVE 6"],["18","UART2 矩阵 ↔ MOVE 7"],["48","板载 RGB"]]);
+wire("sig",["se:43",[452,884],[452,386],[C1-10,386]]);
+T(300,780,"hazard 单线 SENSE 43 → MOVE 1（J-LINK），单向","tiny");
+part("can2",C1,1036,150,52,"SN65HVD230 #2","3V3，中间节点，不装 120 Ω");
+wire("sig",["se:4",[462,924],[462,1052],[C1,1052]]); wire("sig",["se:5",[468,944],[468,1064],[C1,1064]]);
+part("pds",C2,784,220,66,"PDS-GO 探头 + 底座","USB 主机口，VBUS 由 SENSE 转出","module","在 arm_deck 桥板下；屏蔽层只在 SENSE 端接地");
+wire("usb",[[C1+BW+10,844],[950,844],[950,817],[C2,817]],"USB",C1+BW+16,838);
+part("rtk",C2,870,220,66,"RTK 模块（待购）","LC29H / UM980，5 V，100 µF 就近","module","天线离舵机线 ≥50 mm，NTRIP");
+wire("sig todo",[[C1+BW+10,884],[950,884],[950,903],[C2,903]]); wire("sig todo",[[C1+BW+10,904],[958,904],[958,910],[C2,910]]); wire("sig todo",[[C1+BW+10,924],[966,924],[966,917],[C2,917]]);
+part("oled2",C2,960,220,46,"OLED2 SSD1306  0x3C","SENSE 自己的 3V3，21/47");
+wire("sig",["se:21",[456,964],[456,1104],[970,1104],[970,983],[C2,983]]);
+wire("sig",["se:47",[460,984],[460,1112],[978,1112],[978,990],[C2,990]]);
+part("tmx",C2+240,900,200,46,"J-TMX 矩阵（实验）","MOVE 7 → SENSE 18，MOVE 6 ← SENSE 17");
+wire("sig",["se:17",[1210,944],[1210,926],[C2+240,926]]); wire("sig",["se:18",[1218,964],[1218,935],[C2+240,935]]);
+T(C2+240,962,"走 STS 路线 B 前先拔这两根","warn");
+
+// ================= ④ VISION =================
+section(C1,1110,"④ VISION  ESP32-S2 mini（2026-11-14 改）","相机在手上；麦、喇叭、IMU2；充电宝电压；单核、1 个 I2S、无蓝牙");
+board("vi",C1,1134,BW,160,"VISION  S2 mini","S2FN4R2：USB OTG 主机 + 1×I2S 全双工 + ADC1；调试串口 37/38",
+ [["5V","5 V 脚 ← MOVE 5V（并联）"],["G","GND"],["4","CAN TX"],["5","CAN RX"],["AD","GPIO3 ADC1 ← 充电宝分压"]],
+ [["19","USB-C 主机 D− → UVC 相机（5 V 走 Y 线）"],["20","USB D+"],["I2S","16 BCLK / 17 WS / 18→喇叭 / 21←麦"],["I2C","33 SDA / 35 SCL → IMU2 0x68"]]);
+part("can3",C1,1320,150,52,"SN65HVD230 #3（未到）","3V3，末端 120 Ω ✔");
+wire("sig todo",["vi:4",[462,1234],[462,1336],[C1,1336]]); wire("sig todo",["vi:5",[468,1254],[468,1348],[C1,1348]]);
+part("cam",C2,1134,220,52,"UVC 相机（手上）","USB 线经 J-ARM 旁走，跨偏航/肩/肘/腕","module","≤1 m，带屏蔽");
+wire("usb todo",[[C1+BW+10,1194],[950,1194],[950,1160],[C2,1160]]);
+part("mic",C2,1200,105,46,"麦 I2S","INMP441"); part("spk",C2+115,1200,105,46,"喇叭 I2S","MAX98357");
+wire("sig todo",[[C1+BW+10,1234],[950,1234],[950,1223],[C2,1223]]); wire("sig todo",[[950,1223],[950,1238],[C2+115,1238]]);
+part("imu2",C2+240,1200,110,46,"IMU2  0x68","相机闭环");
+wire("sig todo",[[C1+BW+10,1254],[1220,1254],[1220,1223],[C2+240,1223]]);
+wire("sig todo",["vi:AD",[440,1274],[440,1390],[80,1390],[80,192]]); T(90,1386,"充电宝电压分压 → VISION ADC（LiPo 的 ADC 在 MOVE，断电那一刻不跨板）","tiny");
+wire("usb todo",[[C2+220,1160],[1472,1160],[1472,1090],[C3,1090]]);
+
+// ================= ⑤ 臂 r5 =================
+section(C3,690,"⑤ 臂 r5  肩塔 J-ARM","拔 XT30 = 臂断电；偏航轴以上的线都留 ±90° 回环");
+part("jarm",C3,714,340,66,"J-ARM（arm_deck 背面）","XT30：6 V / GND（18 AWG）","part","6P：信号地，ch9–12；2× 5P：两只步进线圈");
+for(const y of [526,546,566,586]) wire("sig",[[C2+PW+10,y],[1452,y]]);
+wire("sig",[[1452,526],[1452,760],[C3,760]],"ch9–12 + 信号地 →",1352,776);
+wire("sig",[[X4+140,630],[1458,630],[1458,770],[C3,770]]);
+wire("sig",[[X4+140,718],[1458,718]]);
+const arm=[["I","偏航 MG996R","ch11；竖装在 arm_deck，6806 轴承吃弯矩","servo"],
+           ["II","肩 MG996R","ch12；卧装在转台，跨偏航轴（回环）","servo"],
+           ["III","肘 MG90S","ch9；大臂上，2:1 齿轮推小臂，行程 90°","servo"],
+           ["IV","腕 MG90S","ch10；小臂末端（反装）","servo"],
+           ["V","滚转 28BYJ-48","ULN2003 #1；腕节末端，±180° 回环","stp"],
+           ["VI","开合 28BYJ-48","ULN2003 #2；手上，齿轮 + 双齿条，UVC 相机同在","stp"]];
+arm.forEach((a,i)=>{const y=798+i*48; el("rect",{x:C3,y,width:340,height:40,rx:3,class:a[3]});
+  T(C3+10,y+25,a[0],"pinlab",{"font-weight":"700",fill:"var(--v74)"}); T(C3+42,y+17,a[1],"pinlab",{"font-weight":"600"}); T(C3+42,y+32,a[2],"tiny");
+  if(i<5) el("line",{x1:C3,y1:y+44,x2:C3+340,y2:y+44,class:"joint"});});
+T(C3,1096,"","tiny");
+part("mac",C3,1180,340,84,"Mac  radmap/","签名 UDP；上界地图，guard，禁区，dwell 调度","module","jsonl 日志 → replay 验收");
+wire("wifi",[[C1+BW+10,1274],[960,1274],[960,1300],[1466,1300],[1466,1222],[C3,1222]],"Wi-Fi 签名 UDP：SENSE rad / pos，VISION 视频流",980,1296);
+wire("wifi",[[C1+BW+10,1000],[1466,1000],[1466,1222]]);
+part("qc",C3,1290,340,40,"快换板 4 线插（预留，ch8 已给开合）","5 V，GND，感应（MOVE 13）","module");
+wire("sig todo",[[C1+BW+10,586],[892,586],[892,1060],[1440,1060],[1440,1310],[C3,1310]]);
+</script>
+</body>
+</html>

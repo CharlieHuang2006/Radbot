@@ -1,0 +1,6 @@
+# software/radmap and its tests use only the Python standard library.
+# The packages below are needed only for the CAD render scripts and the serial/camera tools.
+numpy>=1.26
+opencv-python>=4.8
+Pillow>=10
+pyserial>=3.5

@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: MIT
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repo:
+    name: repository checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: structure, licence files, leak scan
+        run: python tools/check_repo.py
+      - name: REUSE licence coverage
+        run: pipx run reuse lint
+
+  python:
+    name: python lint + tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: syntax errors and undefined names only (existing code is not reformatted)
+        run: pipx run ruff check --select E9,F63,F7,F82 --output-format=github .
+      - name: radmap unit tests (standard library only)
+        working-directory: software/radmap
+        run: python -m unittest discover -s tests -t . -v
+      - name: firmware tool tests
+        working-directory: firmware/move/tools
+        run: |
+          pip install pyserial
+          python -m unittest test_pca_homing -v
+
+  arduino:
+    name: arduino firmware (${{ matrix.board }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - board: sense
+            sketch: firmware/sense/pdsgo_esp32
+            fqbn: esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB,USBMode=hwcdc,CDCOnBoot=default,FlashMode=qio
+          - board: move
+            sketch: firmware/move/quad_n8r8
+            fqbn: esp32:esp32:esp32s3:PSRAM=disabled,FlashSize=8M,PartitionScheme=default_8MB,CDCOnBoot=default
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: core and libraries (versions used for the release build)
+        run: |
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32@3.3.12 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli lib install "Adafruit GFX Library@1.12.6" "Adafruit SSD1306@2.5.17" "Adafruit BusIO@1.17.4"
+      - name: compile
+        run: arduino-cli compile --warnings default --fqbn "${{ matrix.fqbn }}" "${{ matrix.sketch }}"
+
+  vision:
+    name: vision firmware (ESP-IDF)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.3
+          target: esp32s2
+          path: firmware/vision
+
+  cad:
+    name: CAD export (every part)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: install OpenSCAD
+        run: sudo apt-get update && sudo apt-get install -y openscad
+      - name: export every part; vclash (interference check) must be empty
+        run: |
+          fail=0
+          export_parts () {   # $1 = scad file
+            for p in $(grep -o 'part *== *"[a-z0-9_]*"' "$1" | sed 's/.*"\(.*\)"/\1/' | sort -u); do
+              out="$RUNNER_TEMP/$p.stl"
+              log=$(openscad -o "$out" -D "part=\"$p\"" "$1" 2>&1)
+              if [ "$p" = vclash ]; then   # intersection of body and frames: empty = no clash
+                if echo "$log" | grep -q "top level object is empty"; then echo "ok   $p (no interference)"
+                else echo "FAIL $p (parts interfere)"; fail=1; fi
+              elif [ -s "$out" ]; then echo "ok   $p"
+              else echo "FAIL $p"; echo "$log" | tail -3; fail=1; fi
+            done
+          }
+          export_parts hardware/cad/arm/arm_parts.scad
+          export_parts hardware/cad/chassis/chassis_parts.scad
+          exit $fail
