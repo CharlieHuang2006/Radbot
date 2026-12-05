@@ -184,7 +184,8 @@ tools/      repository checks
 | `docs/`, `images/`, `data/`, this README | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | `firmware/vision/main/main.c` (derived from an Espressif example) | [Apache-2.0](LICENSES/Apache-2.0.txt) |
 
-Per-file assignments are in [`REUSE.toml`](REUSE.toml). Third-party components and every change
+Per-file assignments are in [`REUSE.toml`](REUSE.toml). The root `LICENSE-*` files are copies of
+the same texts so GitHub can display them; `LICENSES/` is authoritative. Third-party components and every change
 made while preparing this repository are listed in [`PROVENANCE.md`](PROVENANCE.md).
 "PDS-GO" is used only to identify the instrument; this project is not affiliated with its maker.
 
