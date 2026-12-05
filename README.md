@@ -9,6 +9,11 @@ and the mapping / safety software, developed between October and December 2026.
 > robot has not yet completed an autonomous survey. Nothing here is validated for use around real
 > radiation sources. See [Development status](#development-status).
 
+![Printed chassis, mechanically assembled](images/photo_chassis_assembled_front.jpg)
+
+*The printed chassis, mechanically assembled (December 2026): four steer towers with wheels and
+the truss deck. It does not drive yet — the drive layer is not implemented.*
+
 ![Chassis exploded view](images/vehicle_exploded.png)
 
 ## Why
@@ -64,9 +69,9 @@ the host link is lost.
 
 ![Arm part sheet](images/arm_parts.png)
 
-| printed truss deck (close-up) | printed plates |
-|---|---|
-| ![](images/photo_deck_truss_closeup.jpg) | ![](images/photo_printed_plates.jpg) |
+| assembled chassis (top) | printed truss deck (close-up) | printed plates |
+|---|---|---|
+| ![](images/photo_chassis_assembled_top.jpg) | ![](images/photo_deck_truss_closeup.jpg) | ![](images/photo_printed_plates.jpg) |
 
 ## Software architecture
 
@@ -129,7 +134,8 @@ model of the instrument, not field data.
 | MOVE drive layer (steering + wheel output) | **not implemented** |
 | Mapping, guard, mission, simulator | implemented; 236 unit tests pass |
 | RTK positioning | planned; not integrated |
-| Full-vehicle assembly and an autonomous survey | **not done** |
+| Chassis mechanical assembly (steer towers, wheels, deck) | done (December 2026) |
+| Full-vehicle integration (arm, sensors, power) and an autonomous survey | **not done** |
 | Field test with a check source | **not done** |
 
 **Known limitations.** Count rate is not converted to dose rate (spectrum unknown); the safety
