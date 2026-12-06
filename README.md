@@ -48,6 +48,27 @@ Data flow: **PDS-GO → (USB) → SENSE → (HMAC-signed UDP) → host `radmap` 
 SENSE also sends a local hazard flag to MOVE over a UART, so MOVE can block forward motion even if
 the host link is lost.
 
+### Next revision: on-board compute (in progress)
+
+![Core system: on-board computer, servo driver and status displays](images/photo_core_system.jpg)
+
+*Core system of the next revision (December 2026). The author redesigned the core hardware layout;
+it has passed a power-on test, and the software below is not installed yet.*
+
+The architecture above sends the map and the mission to a host computer. The next revision moves
+them onto the robot:
+
+| board | role | state |
+|---|---|---|
+| Orange Pi 4 Pro, 6 GB (Allwinner A733) | main brain: ROS 2, system services, and a local language model, NVIDIA Nemotron 3.5 Bolt E4B. The model has first priority on the board; other processes yield memory and CPU to it. A cloud model (DeepSeek) is an optional fallback when the network is available | assembled, power-on test passed |
+| ESP32-S31 | object detection (a YOLO nano model) and lightweight image processing through Espressif's ESP-DL | planned; YOLO support on this chip is not yet verified |
+| SENSE and MOVE (ESP32-S3) | unchanged: detector readout, command timeout, radiation inhibit | as above |
+
+The safety rule does not change. Stopping on a lost command link and blocking motion toward a hazard
+stay on the ESP32 boards, and the language model only issues high-level goals ("survey area B"). It
+never drives the motors directly and never decides what is safe. So if the main computer is busy,
+restarting, or has stopped a process to free memory, the robot still stops on its own.
+
 ## Hardware design
 
 ![Arm exploded view](images/arm_exploded.png)
@@ -137,12 +158,14 @@ model of the instrument, not field data.
 | Chassis mechanical assembly (steer towers, wheels, deck) | done (December 2026) |
 | Full-vehicle integration (arm, sensors, power) and an autonomous survey | **not done** |
 | Field test with a check source | **not done** |
+| On-board computer (Orange Pi 4 Pro): core layout redesigned | assembled, power-on test passed; software not installed |
+| On-board detection on ESP32-S31 | planned |
 
 **Known limitations.** Count rate is not converted to dose rate (spectrum unknown); the safety
 logic has only been exercised in simulation; the published CAD (chassis r6, arm r6.8) is a snapshot that lags
-the working design (r8); the moving-source case (S4) is unsolved; design notes and code comments are in Chinese.
+the working design (r8) and predates the redesigned core layout; the moving-source case (S4) is unsolved; design notes and code comments are in Chinese.
 
-**Next.** Drive layer for the four steer towers; RTK integration; full assembly; a survey with a
+**Next.** Bring up the Orange Pi (ROS 2, local model) and ESP32-S31 detection; drive layer for the four steer towers; RTK integration; full assembly; a survey with a
 sealed check source under appropriate supervision; publishing the next CAD revision.
 
 ## Verification
