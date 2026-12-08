@@ -16,7 +16,7 @@ from and every change made on the way.
 | `software/receiver/` | `esp32/mac/pdsgo/`, `pdsgo_receiver.py`, `log_counts.py` | usage-example IPs replaced; host firewall and autostart scripts excluded |
 | `data/experiments/bg_indoor/` | `radmap/logs/bg_indoor.jsonl` | `src` address replaced with `192.0.2.8`; nothing else changed |
 | `docs/RADBOT_V5.md`, `docs/ELECTRICAL_V5.md` | top-level design notes | market-analysis section removed; links to unpublished files turned into plain text; a note at the top says so |
-| `images/` | rendered from the CAD above; two photos from the build log; two photos of the assembled chassis (2026-12-05); one photo of the core system (2026-12-06) | photos cropped, background clutter darkened, re-encoded without EXIF metadata |
+| `images/` | rendered from the CAD above; two photos from the build log; two photos of the assembled chassis (2026-12-05); one photo of the core system (2026-12-06); one photo of the core system mounted on the chassis (2026-12-08) | photos cropped, background clutter darkened, re-encoded without EXIF metadata |
 
 Firmware builds after these changes were verified locally (see README, *Verification*).
 

@@ -9,10 +9,11 @@ and the mapping / safety software, developed between October and December 2026.
 > robot has not yet completed an autonomous survey. Nothing here is validated for use around real
 > radiation sources. See [Development status](#development-status).
 
-![Printed chassis, mechanically assembled](images/photo_chassis_assembled_front.jpg)
+![Core system mounted on the printed chassis](images/photo_vehicle_core_mounted.jpg)
 
-*The printed chassis, mechanically assembled (December 2026): four steer towers with wheels and
-the truss deck. It does not drive yet — the drive layer is not implemented.*
+*Integration in progress (December 2026): the redesigned core system — on-board computer, boards
+and the folded arm — mounted on the printed chassis. The detector (front left) and the GNSS antenna
+are not installed yet, and the robot does not drive yet — the drive layer is not implemented.*
 
 ![Chassis exploded view](images/vehicle_exploded.png)
 
@@ -90,9 +91,9 @@ restarting, or has stopped a process to free memory, the robot still stops on it
 
 ![Arm part sheet](images/arm_parts.png)
 
-| assembled chassis (top) | printed truss deck (close-up) | printed plates |
-|---|---|---|
-| ![](images/photo_chassis_assembled_top.jpg) | ![](images/photo_deck_truss_closeup.jpg) | ![](images/photo_printed_plates.jpg) |
+| chassis before integration | assembled chassis (top) | printed truss deck (close-up) | printed plates |
+|---|---|---|---|
+| ![](images/photo_chassis_assembled_front.jpg) | ![](images/photo_chassis_assembled_top.jpg) | ![](images/photo_deck_truss_closeup.jpg) | ![](images/photo_printed_plates.jpg) |
 
 ## Software architecture
 
@@ -156,7 +157,8 @@ model of the instrument, not field data.
 | Mapping, guard, mission, simulator | implemented; 236 unit tests pass |
 | RTK positioning | planned; not integrated |
 | Chassis mechanical assembly (steer towers, wheels, deck) | done (December 2026) |
-| Full-vehicle integration (arm, sensors, power) and an autonomous survey | **not done** |
+| Full-vehicle integration | in progress: core system and arm mounted on the chassis (December 2026); detector, GNSS antenna and power not installed |
+| Autonomous survey | **not done** |
 | Field test with a check source | **not done** |
 | On-board computer (Orange Pi 4 Pro): core layout redesigned | assembled, power-on test passed; software not installed |
 | On-board detection on ESP32-S31 | planned |
