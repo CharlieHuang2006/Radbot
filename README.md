@@ -124,6 +124,14 @@ and the local radiation inhibit. Keys and Wi-Fi credentials are entered at runti
 This shows the detector → SENSE → host chain working. It is **not** a calibrated measurement: the
 values are the instrument's own display, no reference instrument was used, and no source was present.
 
+Bench observations from building the hardware. No data files exist for these; each is recorded in the design document linked:
+
+| observation | value | where |
+|---|---|---|
+| Printed M2 pivot holes (Ø2.3 nominal): best fit as printed | 2.25–2.35 mm | [`docs/RADBOT_V5.md`](docs/RADBOT_V5.md) (M2 table notes) |
+| 6 V chassis rail, running current (previous chassis, V4) | 1.28 A | [`docs/ELECTRICAL_V5.md`](docs/ELECTRICAL_V5.md) §1.1 |
+| 400 kHz I2C drops packets when the wheels start (V4) | observed, not quantified | [`docs/ELECTRICAL_V5.md`](docs/ELECTRICAL_V5.md) |
+
 ### Simulated (software only)
 
 Benchmark, 20 seeds per scenario, 20 m × 16 m area, 0.5 m cells. *False-safe* = mapped cells
