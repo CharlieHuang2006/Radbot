@@ -40,7 +40,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 
 # Measured data, documentation, images.
 [[annotations]]
-path = ["data/**", "docs/**", "images/**", "README.md", "CITATION.cff", "PROVENANCE.md"]
+path = ["data/**", "docs/**", "images/**", "updates/**", "README.md", "CITATION.cff", "PROVENANCE.md"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Charlie Huang (黄振豪)"
 SPDX-License-Identifier = "CC-BY-4.0"
