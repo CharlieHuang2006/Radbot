@@ -99,6 +99,8 @@ restarting, or has stopped a process to free memory, the robot still stops on it
 - **Arm (rev. r6.8).** Yaw and shoulder on MG996R servos, elbow and wrist on MG90S through 2:1 and
   1.5:1 printed spur gears, roll and gripper on 28BYJ-48 steppers; elastic-band gravity compensation
   at shoulder and elbow. A 6806 bearing carries the yaw moment.
+  *Update (December 2026): the current build replaces this six-axis arm with a smaller
+  three-axis MG90S arm (upcoming). See [`updates/2026-12-09-build-notes.md`](updates/2026-12-09-build-notes.md).*
 - **Chassis (rev. r6).** Four independently steered corners (continuous-rotation wheel servo +
   MG90S steering servo on a king-pin bushing), parallelogram suspension driven by two STS3215
   servos for ride-height control, triangular-truss lightened plates.
