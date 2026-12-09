@@ -15,6 +15,22 @@ and the mapping / safety software, developed between October and December 2026.
 and the folded arm — mounted on the printed chassis. The detector (front left) and the GNSS antenna
 are not installed yet, and the robot does not drive yet — the drive layer is not implemented.*
 
+### Current build (photos, December 2026)
+
+The PDS-GO detector is now mounted on the core stack. A USB webcam sits on a printed mast, and the
+full board stack is wired. The photos record the physical build only. They are not evidence of
+driving or mapping, and the status above still applies.
+
+| overview | side | front | powered on |
+|---|---|---|---|
+| ![](images/photo_v6_overview.jpg) | ![](images/photo_v6_side.jpg) | ![](images/photo_v6_front.jpg) | ![](images/photo_v6_powered_on.jpg) |
+
+| core stack with detector | core stack (rear) | core stack (right) |
+|---|---|---|
+| ![](images/photo_v6_core_detector.jpg) | ![](images/photo_v6_core_rear.jpg) | ![](images/photo_v6_core_right.jpg) |
+
+*The detector's serial-number label is blurred in these photos.*
+
 ![Chassis exploded view](images/vehicle_exploded.png)
 
 ## Why
