@@ -31,7 +31,7 @@ driving or mapping, and the status above still applies.
 
 *The detector's serial-number label is blurred in these photos.*
 
-Latest build notes (cooling, core system, open power question): [`updates/2026-12-09-build-notes.md`](updates/2026-12-09-build-notes.md). All updates: [`updates/`](updates/).
+Latest update (mast truss plate, top deck, battery): [`updates/2026-12-10-mast-deck-battery.md`](updates/2026-12-10-mast-deck-battery.md). Build notes (cooling, core system, open power question): [`updates/2026-12-09-build-notes.md`](updates/2026-12-09-build-notes.md). All updates: [`updates/`](updates/).
 
 ![Chassis exploded view](images/vehicle_exploded.png)
 
